@@ -5,7 +5,7 @@
 ============================================================
            neøflow agency · TABELA DE TAGS UTM
 ============================================================
-Contato Oficial WhatsApp: https://wa.me/556282705594
+Contato Oficial WhatsApp: https://wa.me/5562992744565
 Status: ATIVO & CANÔNICO
 ============================================================
 ```
@@ -23,7 +23,7 @@ Todos os links de WhatsApp (`wa.me`) no site devem obrigatoriamente incluir a ta
 ```
 
 Exemplo de URL compilada:
-`https://wa.me/556282705594?text=Olá!%20Vim%20pelo%20site%20da%20neøflow%20agency.%20[utm:home-hero]`
+`https://wa.me/5562992744565?text=Olá!%20Vim%20pelo%20site%20da%20neøflow%20agency.%20[utm:home-hero]`
 
 ---
 

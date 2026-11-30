@@ -96,7 +96,7 @@ e os **próximos passos de arquitetura**.
 - [ ] **5.1. Chat IA no Site (Drawer Inline no Menu Hambúrguer):**
   - Adotar formato `Drawer Inline` dentro do menu móvel (sem floating widget invasivo e sem afetar métricas de LCP).
   - Chamada via backend próprio para OpenAI (sem expor API key no bundle estático).
-  - Handoff direto para WhatsApp comercial `+55 62 8270-5594`.
+  - Handoff direto para WhatsApp comercial `+55 62 99274-4565`.
 - [ ] **5.2. Instagram Business API & Direct Messages:**
   - Webhooks de mensagens diretas (DMs), menções e comentários vinculados ao App ID `1500002841696407` e conta `17841408872279531`.
   - Roteamento automatizado de leads qualificados para Agentes SDR IA.
