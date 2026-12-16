@@ -1,6 +1,6 @@
 # Diretrizes de Uso Real de MCP e Ferramental de Desenvolvimento (_standards/mcp_and_tooling.md)
 
-Este documento define as regras operacionais para o uso efetivo de servidores MCP (Model Context Protocol) e ferramentas de runtime (`mise`, `watchexec`, `ruff`) por agentes de engenharia e desenvolvedores no repositório `neo-flw-landing`.
+Este documento define as regras operacionais para o uso efetivo de servidores MCP (Model Context Protocol) e ferramentas de runtime (`python3`, `watchexec`, `ruff`) por agentes de engenharia e desenvolvedores no repositório `neo-flw-landing`.
 
 ---
 
@@ -15,11 +15,11 @@ Este documento define as regras operacionais para o uso efetivo de servidores MC
 
 ---
 
-## 2. Runtime e Gerenciamento de Ferramentas (`mise`)
+## 2. Runtime e Gerenciamento de Ferramentas (`python3` e `pnpm`)
 
-- **Proibido `pip/npm` Globais sem Filtro:** Todas as versões de linguagens (`node`, `python`, `pnpm`, `ruff`) são gerenciadas estritamente via `mise`.
+- **Proibido `pip/npm` Globais sem Filtro:** Scripts Python usam `python3` diretamente (com ambiente virtual isolado quando aplicável).
 - **Comandos de Execução:**
-  - Para atualizar ferramentas globais/locais: `mise use -g <tool>` ou `mise up <tool>`.
+  - Para Python: `python3 <script>` (sem shims legados do `mise`).
   - Para Node/PNPM no monorepo: Usar sempre `pnpm install --filter .` mapeado no `Makefile`.
 
 ---

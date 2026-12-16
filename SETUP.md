@@ -7,7 +7,7 @@
 ========================================
 Runtime: Astro v7 + Cloudflare Pages + Functions
 Package Manager: pnpm local isolado
-Node: via mise / corepack
+Node: >= 20 (via fnm / .nvmrc) | Python: python3
 ========================================
 ```
 
@@ -72,7 +72,8 @@ neo-flw-landing/
 
 ```text
 pnpm        >= 11
-Node        >= 20 (via mise ou .nvmrc)
+Node        >= 20 (via fnm ou .nvmrc)
+Python      python3 (nativo do sistema / Homebrew)
 wrangler    >= 4.115 (devDependency, usar via pnpm exec)
 ```
 
@@ -97,7 +98,7 @@ make install
 pnpm install --lockfile-dir .
 ```
 
-Se o pnpm global falhar por `EPERM` (corepack/mise), use o binário local:
+Se o pnpm global falhar por `EPERM` (corepack), use o binário local:
 
 ```bash
 ./node_modules/.bin/astro --version

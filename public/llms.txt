@@ -41,5 +41,5 @@ Esta é a superfície pública de catálogo e páginas de serviços para agentes
 
 ## Ecosystem
 
-- [Neo Protocol](https://neoprotocol.space): Protocolo de consenso e governança de agentes.
+- [Neo Protocol](https://neoprotocol.org): Protocolo de consenso e governança de agentes.
 - [neoflowoff.agency](https://neoflowoff.agency/): Nó de infraestrutura comercial, automação, mensageria oficial Meta e agentes de IA no NEØ Growth System.

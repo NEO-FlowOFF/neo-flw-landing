@@ -23,7 +23,7 @@ Qualquer agente que atuar neste repositório DEVE seguir estas regras.
 - **Instalação Isolada:** Este repositório faz parte do monorepo da `NEO-FlowOFF` (que possui outros 11 projetos). **Nunca** execute `pnpm install` globalmente ou comandos de instalação sem filtro, pois isso atualizará e quebrará dependências de outros projetos (como `/ceo-escalavel-miniapp`).
 - **Comando Correto:** Use sempre `pnpm install --filter .` (mapeado no `make install`).
 - **Bypass de EPERM:** Se o comando global do pnpm falhar com erro
-  de permissão (devido ao corepack/mise), execute as ferramentas
+  de permissão (devido ao corepack), execute as ferramentas
   instaladas diretamente do `node_modules`.
   Para CSS, use `./node_modules/.bin/stylelint`.
 - **Child Repo Soberano:** alterações de produto pertencem a este

@@ -11,7 +11,7 @@ Status: ESPECIFICADO & DISPONÍVEL
 ============================================================
 ```
 
-Este documento apresenta o estudo completo, especificação técnica e manual de integração dos **WhatsApp Flows (Flow JSON)** desenvolvidos para o ecossistema comercial da **neoflowoff.agency**.
+Este documento apresenta o estudo completo, especificação técnica e manual de integração dos **WhatsApp Flows (Flow JSON)** desenvolvidos para o ecossistema comercial da **neoflowoff agency**.
 
 ---
 
@@ -39,6 +39,7 @@ A estrutura de topo do Flow JSON possui propriedades obrigatórias e opcionais:
 | `data_channel_uri` | String | Não | URL do Data Endpoint (Descontinuado no Flow JSON 3.0+ em favor da configuração via Flows API no WABA). |
 
 ### Exemplo de Top-Level Flow JSON (v5.1)
+
 ```json
 {
   "version": "5.1",
@@ -105,6 +106,7 @@ Disparadas por botões e componentes interativos (como o `Footer`):
 
 ### 1. `navigate`
 Transiciona para a próxima tela do fluxo.
+
 ```json
 {
   "type": "Footer",
@@ -121,6 +123,7 @@ Transiciona para a próxima tela do fluxo.
 
 ### 2. `data_exchange`
 Envia o payload para o Data Endpoint (`endpoint_uri`) e aguarda o retorno do servidor com o payload da próxima tela.
+
 ```json
 {
   "type": "Footer",
@@ -136,6 +139,7 @@ Envia o payload para o Data Endpoint (`endpoint_uri`) e aguarda o retorno do ser
 
 ### 3. `complete`
 Encerra o Flow no WhatsApp e dispara o webhook `natively` com o resumo dos dados preenchidos pelo cliente.
+
 ```json
 {
   "type": "Footer",

@@ -5,7 +5,9 @@
 ============================================================
            neøflow agency · TABELA DE TAGS UTM
 ============================================================
-Contato Oficial WhatsApp: https://wa.me/5562992744565
+WABA Name: Neo One (neoone)
+Contato Oficial WhatsApp: https://wa.me/5562992744565 (+55 62 99274-4565)
+E-mail WABA: one@neoagentic.com.br
 Status: ATIVO & CANÔNICO
 ============================================================
 ```
