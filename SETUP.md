@@ -292,6 +292,43 @@ Pagamentos via FlowPay serão tratados por nó externo de pagamentos quando
 o contrato runtime estiver pronto. Este checkout Astro ainda não consome
 `FLOWPAY_*`, `WOOVI_*` ou `OPENPIX_*`.
 
+### Access Gate WABA (`WABA_GATE_SECRET`) e Geração de Chaves
+
+O endpoint `POST /api/validate-key` ([`functions/api/validate-key.js`](file:///Users/nettomello/neomello/NEO-FlowOFF/neo-flw-landing/functions/api/validate-key.js))
+valida chaves de ativação do `/conectar-whatsapp/` no formato `flw_<payload>_<signature>`
+via HMAC-SHA256 usando `env.WABA_GATE_SECRET`. Se o secret não estiver vinculado ao
+deployment no Cloudflare Pages, o endpoint opera em modo *fail-closed* e retorna
+`HTTP 503` (`{"valid":false,"error":"gate_not_configured"}`).
+
+1. **Gerar e enviar `WABA_GATE_SECRET` para o Cloudflare Pages + `.env` local (sem expor no terminal):**
+
+```bash
+cd /Users/nettomello/neomello/NEO-FlowOFF/neo-flw-landing
+SECRET=$(openssl rand -hex 32)
+printf '%s' "$SECRET" | ./node_modules/.bin/wrangler pages secret put WABA_GATE_SECRET --project-name=neoflowoff-agency
+printf '\nWABA_GATE_SECRET=%s\n' "$SECRET" >> .env
+unset SECRET
+```
+
+2. **Publicar novo deploy após criar/rotacionar o secret:** o Cloudflare Pages só vincula
+   novos secrets no deployment seguinte — rode `pnpm run deploy` (`wrangler pages deploy dist --project-name=neoflowoff-agency`).
+
+3. **Gerar chave assinada para um cliente** usando [`scripts/generate-gate-key.cjs`](file:///Users/nettomello/neomello/NEO-FlowOFF/neo-flw-landing/scripts/generate-gate-key.cjs):
+
+```bash
+set -a; source .env; set +a
+node scripts/generate-gate-key.cjs <client-id>
+```
+
+4. **Validar em produção** (deve retornar `HTTP 200` com `{"valid":false}` para chave inválida
+   e `{"valid":true}` para chave assinada com o mesmo `WABA_GATE_SECRET`):
+
+```bash
+curl -i -X POST https://neoflowoff.agency/api/validate-key \
+  -H "Content-Type: application/json" \
+  -d '{"key":"flw_12345678_00000000000000000000000000000000"}'
+```
+
 ---
 
 ## 9. Dependências principais

@@ -8,7 +8,7 @@
 Status: ATIVO & SINCRONIZADO
 Runtime: Astro static + Cloudflare Pages Functions + FlowPay
 Domínio Canônico: https://neoflowoff.agency
-Última Atualização: 2026-08-23
+Última Atualização: 2026-12-18
 ============================================================
 ```
 
@@ -43,6 +43,8 @@ e os **próximos passos de arquitetura**.
 - [x] **1.5. Mapa Canônico de Rastreabilidade UTM:**
   - Criado o documento soberano [`docs/UTM_MAP.md`](file:///Users/nettomello/neomello/NEO-FlowOFF/neo-flw-landing/docs/UTM_MAP.md) com todas as 10+ tags de rastreamento de WhatsApp (`[utm:home-hero]`, `[utm:checkout-<slug>]`, `[utm:plano-<slug>]`, etc.).
   - Mencionadas e fixadas as referências obrigatórias nas diretrizes de agentes em [`AGENTS.md`](file:///Users/nettomello/neomello/NEO-FlowOFF/neo-flw-landing/AGENTS.md) e [`GEMINI.md`](file:///Users/nettomello/neomello/NEO-FlowOFF/neo-flw-landing/GEMINI.md).
+- [x] **1.6. Expansão Comercial (`Site Start` e `Site Profissional`):**
+  - Adicionados `/checkout/site-start/` (`R$ 1.250,00` / `5× R$ 250`) e `/checkout/site-profissional/` (`R$ 2.075,00` / `5× R$ 415`) em [`src/data/catalog.json`](file:///Users/nettomello/neomello/NEO-FlowOFF/neo-flw-landing/src/data/catalog.json), com conversão via WhatsApp (`5562982744565`), filtro `Sites & Web` em `/servicos/`, Open Graph individual e `14` itens nos feeds CSV e `sitemap.xml`.
 
 ---
 
@@ -63,7 +65,7 @@ e os **próximos passos de arquitetura**.
 - [x] **3.1. Access Gate em `/conectar-whatsapp/`:**
   - Bloqueio por padrão (`#access-gate-block`).
   - Leitura automática de query params (`?auth=...`, `?token=...`, `?key=...`) e persistência segura em `sessionStorage`.
-  - Validação estrita de formato de chave (`isValidAccessKey`) exigindo prefixo de ecossistema (`flw_`, `flow_`, `neo_`) e `length >= 10`.
+  - Validação server-side via `POST /api/validate-key` com `WABA_GATE_SECRET` configurado no Cloudflare Pages e verificado em produção (`2026-12-18`, `HTTP 200`).
 - [x] **3.2. Validação Rigorosa de Display Name (Nome de Exibição WABA):**
   - Regra de validação pré-Meta no front-end bloqueando acentos, caracteres especiais, emojis, all-caps e termos proibidos (ex: `teste`, `suporte`, `admin`, `waba`), prevenindo rejeição #2388138 da Meta.
 - [x] **3.3. Embedded Signup & Meta Login for Business:**

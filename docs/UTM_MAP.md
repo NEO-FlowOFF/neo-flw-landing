@@ -54,6 +54,8 @@ Exemplo de URL compilada:
 - `[utm:checkout-tiktok-shop-setup-inicial]` — Setup Inicial TikTok Shop Brasil
 - `[utm:checkout-api-whatsapp]` — Setup Oficial WhatsApp Business API
 - `[utm:checkout-webapp-lp]` — WebApp LP Comercial Express
+- `[utm:checkout-site-start]` — Site Start (CTA `5562982744565`)
+- `[utm:checkout-site-profissional]` — Site Profissional (CTA `5562982744565`)
 - `[utm:checkout-crm-inteligente]` — CRM Comercial Inteligente
 - `[utm:checkout-fluxos-automacao]` — Automação Comercial Primeiro Fluxo
 - `[utm:checkout-dashboard-dados]` — Dashboard Executivo Starter
