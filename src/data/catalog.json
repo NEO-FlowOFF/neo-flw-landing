@@ -223,6 +223,93 @@
       ]
     },
     {
+      "id": "SERVICO-SITE-START",
+      "slug": "site-start",
+      "title": "Site Start",
+      "short_title": "Site Start",
+      "headline": "Presença digital rápida com estrutura profissional",
+      "description": "Site institucional completo com home de 5 a 8 seções, design responsivo, formulário de contato integrado, Google Analytics e banner de consentimento LGPD.",
+      "link": "https://neoflowoff.agency/checkout/site-start",
+      "image_link": "https://neoflowoff.agency/catalog/services/landing-page-comercial-express.png",
+      "price": {
+        "value": 1250,
+        "currency": "BRL"
+      },
+      "price_label": "5× R$ 250 ou",
+      "price_display": "R$ 1.250,00",
+      "installments_display": "5× R$ 250",
+      "whatsapp_number": "5562982744565",
+      "availability": "in stock",
+      "condition": "new",
+      "category": "Serviço",
+      "display_category": "Sites & Web",
+      "brand": "neoflowoff.agency",
+      "features": [
+        "Home de 5 a 8 seções estruturadas para apresentação e conversão",
+        "Design responsivo adaptado para mobile, tablet e desktop",
+        "Formulário de contato integrado para recebimento imediato de leads",
+        "Configuração de Google Analytics (GA4) para acompanhamento de acessos",
+        "Banner de consentimento LGPD (ferramenta de interface; adequação jurídica integral depende de revisão legal)"
+      ],
+      "outcomes": [
+        "Site institucional no ar com carregamento rápido e visual profissional",
+        "Canal direto de captação de contatos pronto para campanhas e indicações",
+        "Base inicial estruturada para futuras expansões comerciais"
+      ],
+      "search_terms": [
+        "Site Start",
+        "criação de site",
+        "site institucional",
+        "site responsivo",
+        "Paren't",
+        "site 5 a 8 seções"
+      ]
+    },
+    {
+      "id": "SERVICO-SITE-PROFISSIONAL",
+      "slug": "site-profissional",
+      "title": "Site Profissional",
+      "short_title": "Site Profissional",
+      "headline": "Estrutura expansível com rastreamento e dashboards",
+      "description": "Site sob medida com estrutura digital expansível, design personalizado, registro de leads por e-mail, formulários inteligentes com rastreamento, dashboards visuais e SEO básico.",
+      "link": "https://neoflowoff.agency/checkout/site-profissional",
+      "image_link": "https://neoflowoff.agency/catalog/services/dashboard-executivo-starter-v1.png",
+      "price": {
+        "value": 2075,
+        "currency": "BRL"
+      },
+      "price_label": "5× R$ 415 ou",
+      "price_display": "R$ 2.075,00",
+      "installments_display": "5× R$ 415",
+      "whatsapp_number": "5562982744565",
+      "availability": "in stock",
+      "condition": "new",
+      "category": "Serviço",
+      "display_category": "Sites & Web",
+      "brand": "neoflowoff.agency",
+      "features": [
+        "Estrutura digital expansível preparada para novas páginas e integrações",
+        "Registro automático de leads por e-mail com dados estruturados",
+        "Dashboards visuais para acompanhamento de métricas e performance",
+        "Formulários inteligentes com rastreamento de eventos e origem",
+        "Design personalizado alinhado ao posicionamento da marca",
+        "SEO básico técnico (títulos, meta descriptions, estrutura semântica e sitemap)"
+      ],
+      "outcomes": [
+        "Visibilidade clara da origem dos leads e desempenho das páginas",
+        "Arquitetura pronta para escalar tráfego pago e automações comerciais",
+        "Presença digital diferenciada com identidade visual própria"
+      ],
+      "search_terms": [
+        "Site Profissional",
+        "site personalizado",
+        "site com dashboard",
+        "formulários com rastreamento",
+        "SEO básico",
+        "Paren't"
+      ]
+    },
+    {
       "id": "PLANO-CRM-INTELIGENTE",
       "slug": "crm-inteligente",
       "title": "CRM Comercial — Implantação Inicial",
@@ -442,7 +529,7 @@
         "currency": "BRL"
       },
       "price_label": "A partir de",
-      "price_display": "A partir de R$ 7.000,00",
+      "price_display": "R$ 7.000,00",
       "availability": "in stock",
       "condition": "new",
       "category": "Plano",
@@ -482,7 +569,7 @@
         "value": 0,
         "currency": "BRL"
       },
-      "price_label": "Sob consulta",
+      "price_label": "Orçamento",
       "price_display": "Sob consulta",
       "availability": "in stock",
       "condition": "new",

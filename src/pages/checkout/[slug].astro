@@ -6,20 +6,30 @@ import steelLogoImage from '../../assets/images/steel_flw.webp';
 
 export function getStaticPaths() {
   const servicos = catalogData.products.filter(p => p.category === 'Serviço');
-  return servicos.map(servico => ({
+  return servicos.map((servico, index) => ({
     params: { slug: servico.slug },
-    props: { servico },
+    props: {
+      servico,
+      prevServico: servicos[(index - 1 + servicos.length) % servicos.length],
+      nextServico: servicos[(index + 1) % servicos.length],
+    },
   }));
 }
 
-const { servico } = Astro.props;
+const { servico, prevServico, nextServico } = Astro.props;
+const whatsappNumber = servico.whatsapp_number || '5562992744565';
 ---
-<Base title={`${servico.title} | Neo FlowOFF Agency`} description={`${servico.description} Serviço de infraestrutura comercial, automação e IA da Neo FlowOFF Agency.`}>
+<Base
+  title={`${servico.title} | Neo FlowOFF Agency`}
+  description={`${servico.description} Serviço de infraestrutura comercial, automação e IA da Neo FlowOFF Agency.`}
+  ogImage={servico.image_link}
+  ogImageAlt={`${servico.title} | Neo FlowOFF Agency`}
+>
   <div class="detail-page">
     <header class="detail-header">
-      <a href="/" class="back-link">
+      <a href="/servicos/" class="back-link">
         <i data-lucide="chevron-left"></i>
-        <span>{uiTexts.product_page.back_button}</span>
+        <span>Voltar ao catálogo de serviços</span>
       </a>
     </header>
 
@@ -82,22 +92,33 @@ const { servico } = Astro.props;
         ) : (
           <a
             id="btn-checkout-pay"
-            href={`https://wa.me/5562992744565?text=Olá!%20Gostaria%20de%20contratar%20o%20serviço%20${encodeURIComponent(servico.title)}.%20[utm:checkout-${encodeURIComponent(servico.slug)}]`}
+            href={`https://wa.me/${whatsappNumber}?text=Olá!%20Tenho%20interesse%20no%20plano%20${encodeURIComponent(servico.title)}%20(${encodeURIComponent(servico.price_display || '')}).%20[utm:checkout-${encodeURIComponent(servico.slug)}]`}
             target="_blank"
             rel="noopener noreferrer"
             class="detail-action detail-action--primary"
           >
-            <i data-lucide="credit-card"></i>
-            <span>{uiTexts.product_page.checkout_button}</span>
+            <i data-lucide="message-circle"></i>
+            <span>{servico.installments_display ? `Contratar ${servico.title} (${servico.installments_display})` : uiTexts.product_page.checkout_button}</span>
           </a>
         )}
 
-        <a id="btn-checkout-consult" href={`https://wa.me/5562992744565?text=Olá!%20Gostaria%20de%20validar%20o%20escopo%20do%20serviço%20${encodeURIComponent(servico.title)}.%20[utm:checkout-${encodeURIComponent(servico.slug)}]`} target="_blank" rel="noopener noreferrer" class="detail-action detail-action--secondary">
+        <a id="btn-checkout-consult" href={`https://wa.me/${whatsappNumber}?text=Olá!%20Gostaria%20de%20validar%20o%20escopo%20do%20plano%20${encodeURIComponent(servico.title)}.%20[utm:checkout-${encodeURIComponent(servico.slug)}]`} target="_blank" rel="noopener noreferrer" class="detail-action detail-action--secondary">
           <i data-lucide="message-circle"></i>
           <span>{uiTexts.product_page.contact_button}</span>
         </a>
       </div>
     </section>
+
+    <nav class="detail-header" aria-label="Navegação entre planos" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;">
+      <a href={`/checkout/${prevServico.slug}/`} class="back-link">
+        <i data-lucide="chevron-left"></i>
+        <span>{prevServico.short_title || prevServico.title}</span>
+      </a>
+      <a href={`/checkout/${nextServico.slug}/`} class="back-link">
+        <span>{nextServico.short_title || nextServico.title}</span>
+        <i data-lucide="chevron-right"></i>
+      </a>
+    </nav>
 
     <footer class="detail-footer">
       <img class="detail-footer-logo" src={steelLogoImage.src} width={steelLogoImage.width} height={steelLogoImage.height} alt="Logotipo Neo FlowOFF Agency - infraestrutura comercial e IA" loading="lazy" decoding="async" />

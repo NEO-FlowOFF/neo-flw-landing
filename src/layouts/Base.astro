@@ -8,7 +8,10 @@ const metaPixelId = String(configData.integrations.meta?.pixel_id || '');
 const tiktokPixelId = String(configData.integrations.tiktok?.pixel_id || '');
 const platformBaseUrl = String(configData.platform.base_url || 'https://neoflowoff.agency').replace(/\/$/, '');
 const canonicalUrl = new URL(Astro.url.pathname, platformBaseUrl).toString();
-const ogImageUrl = new URL('/assets/og-image.png', platformBaseUrl).toString();
+const ogImageUrl = Astro.props.ogImage
+  ? new URL(String(Astro.props.ogImage), platformBaseUrl).toString()
+  : new URL('/assets/og-image.png', platformBaseUrl).toString();
+const ogImageAlt = Astro.props.ogImageAlt || 'Neo FlowOFF Agency - Infraestrutura Comercial, CRM e Agentes de IA';
 const brandOfficialName = 'NEØ FlowOFF';
 const brandSearchName = 'Neo FlowOFF Agency';
 const brandAlternateNames = [brandOfficialName, 'NeoFlowOFF', 'NEO FlowOFF', 'neoflowoff.agency', 'Neo Protocol Node', 'Neo Protocol'];
@@ -197,7 +200,7 @@ const jsonLd = {
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1731" />
     <meta property="og:image:height" content="909" />
-    <meta property="og:image:alt" content="Neo FlowOFF Agency - Infraestrutura Comercial, CRM e Agentes de IA" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

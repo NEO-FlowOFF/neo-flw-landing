@@ -55,6 +55,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://neoflowoff.agency/checkout/site-start/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://neoflowoff.agency/checkout/site-profissional/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://neoflowoff.agency/checkout/crm-inteligente/</loc>
     <lastmod>2026-08-23</lastmod>
     <changefreq>monthly</changefreq>

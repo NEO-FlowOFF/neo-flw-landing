@@ -12,6 +12,7 @@ const products = catalogData.products;
 
 const categories = [
   { id: 'todos', label: 'Todos os Serviços' },
+  { id: 'web', label: 'Sites & Web' },
   { id: 'diagnostico', label: 'Diagnósticos & Setups' },
   { id: 'meta', label: 'WhatsApp & Meta' },
   { id: 'ia', label: 'Agentes de IA' },
@@ -21,7 +22,8 @@ const categories = [
 
 const getCategoryFilter = (slug: string) => {
   const s = slug.toLowerCase();
-  if (s.includes('diagnostico') || s.includes('auditoria') || s.includes('setup-inicial') || s.includes('webapp')) return 'diagnostico';
+  if (s.includes('site-') || s.includes('webapp')) return 'web';
+  if (s.includes('diagnostico') || s.includes('auditoria') || s.includes('setup-inicial')) return 'diagnostico';
   if (s.includes('whatsapp') || s.includes('meta')) return 'meta';
   if (s.includes('agent') || s.includes('sdr') || s.includes('ia') || s.includes('custom')) return 'ia';
   if (s.includes('crm') || s.includes('fluxo') || s.includes('automacao') || s.includes('dashboard')) return 'automacao';
