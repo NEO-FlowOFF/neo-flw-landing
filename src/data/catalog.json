@@ -595,6 +595,127 @@
         "arquitetura de dados",
         "desenvolvimento sob medida"
       ]
+    },
+    {
+      "id": "PLANO-GESTAO-TRAFEGO-META-ADS",
+      "slug": "gestao-trafego-meta-ads",
+      "title": "Gestão de Tráfego // META ADS",
+      "short_title": "Meta Ads",
+      "headline": "Anúncios no Instagram e Facebook guiados por venda real",
+      "description": "Gestão completa de campanhas no Instagram e Facebook com foco em gerar clientes qualificados e vendas reais, acompanhando cada clique até o fechamento no WhatsApp ou no site.",
+      "link": "https://neoflowoff.agency/planos/gestao-trafego-meta-ads",
+      "image_link": "https://neoflowoff.agency/catalog/services/aquisicao-multicanal-neon-v2.png",
+      "price": {
+        "value": 0,
+        "currency": "BRL"
+      },
+      "price_label": "Orçamento",
+      "price_display": "Sob consulta",
+      "availability": "in stock",
+      "condition": "new",
+      "category": "Plano",
+      "display_category": "Mídia & Aquisição de Clientes",
+      "brand": "neøflow.agency",
+      "features": [
+        "Estratégia e gestão contínua de campanhas no Instagram e Facebook",
+        "Configuração avançada de medição para saber exatamente quais anúncios trazem vendas",
+        "Otimização diária focada em retorno real e redução de custo por cliente",
+        "Integração dos anúncios com WhatsApp Business e páginas de conversão",
+        "Acompanhamento claro de resultados sem relatórios confusos"
+      ],
+      "outcomes": [
+        "Mais vendas e contatos qualificados sem desperdiçar verba em cliques curiosos",
+        "Visibilidade real de quanto cada real investido está trazendo de volta",
+        "Escala segura conforme sua capacidade de atendimento e estoque"
+      ],
+      "search_terms": [
+        "gestão de tráfego",
+        "Meta Ads",
+        "anúncios Instagram",
+        "anúncios Facebook",
+        "tráfego pago vendas"
+      ]
+    },
+    {
+      "id": "PLANO-GESTAO-TRAFEGO-TIKTOK-ADS",
+      "slug": "gestao-trafego-tiktok-ads",
+      "title": "Gestão de Tráfego // TIKTOK ADS",
+      "short_title": "TikTok Ads",
+      "headline": "Campanhas no TikTok feitas para transformar atenção em pedidos",
+      "description": "Gestão de anúncios no TikTok Ads e TikTok Shop focada em vendas, alcance qualificado e retorno mensurável — do criativo certo até o pedido fechado.",
+      "link": "https://neoflowoff.agency/planos/gestao-trafego-tiktok-ads",
+      "image_link": "https://neoflowoff.agency/catalog/services/setup-inicial-tiktok-shop.png",
+      "price": {
+        "value": 0,
+        "currency": "BRL"
+      },
+      "price_label": "Orçamento",
+      "price_display": "Sob consulta",
+      "availability": "in stock",
+      "condition": "new",
+      "category": "Plano",
+      "display_category": "Mídia & Aquisição de Clientes",
+      "brand": "neøflow.agency",
+      "features": [
+        "Estruturação e gestão de campanhas de conversão no TikTok Ads",
+        "Medição completa dos eventos do site e catálogo sincronizado com o TikTok",
+        "Testes contínuos de público, oferta e formato para encontrar o que vende mais",
+        "Alinhamento com TikTok Shop para acelerar pedidos e escala de loja",
+        "Relatórios simples focados em faturamento, custo por venda e retorno"
+      ],
+      "outcomes": [
+        "Um novo canal de vendas ativo além do Instagram e Facebook",
+        "Decisões baseadas em pedidos reais, não apenas em visualizações",
+        "Crescimento previsível aproveitando o alcance orgânico e pago do TikTok"
+      ],
+      "search_terms": [
+        "gestão de tráfego TikTok",
+        "TikTok Ads",
+        "anúncios TikTok",
+        "TikTok Shop tráfego",
+        "vendas TikTok"
+      ]
+    },
+    {
+      "id": "SERVICO-APP-META",
+      "slug": "app-meta",
+      "title": "App Meta Oficial — Desenvolvimento & Homologação",
+      "short_title": "App Meta Oficial",
+      "headline": "Sua empresa conectada direto na Meta, sem depender de gambiarras",
+      "description": "Criamos, configuramos e preparamos o aplicativo oficial da sua empresa na Meta para integrar WhatsApp, Instagram, catálogo e anúncios com mais segurança, controle dos seus dados e estabilidade para escalar.",
+      "link": "https://neoflowoff.agency/checkout/app-meta",
+      "whatsapp_number": "5562982744565",
+      "image_link": "https://neoflowoff.agency/catalog/services/setup-oficial-whatsapp-business.png",
+      "price": {
+        "value": 0,
+        "currency": "BRL"
+      },
+      "price_label": "Orçamento",
+      "price_display": "Sob consulta",
+      "availability": "in stock",
+      "condition": "new",
+      "category": "Serviço",
+      "display_category": "Integração & Mensageria Meta",
+      "brand": "neøflow.agency",
+      "features": [
+        "Criação e configuração do aplicativo oficial da sua marca no painel da Meta",
+        "Integração oficial com WhatsApp Business, Instagram e catálogo de produtos",
+        "Preparação completa das páginas e requisitos exigidos para aprovação na Meta",
+        "Conexão segura com seu atendimento, CRM e ferramentas de venda",
+        "Suporte para colocar a operação no ar com menos risco de bloqueios"
+      ],
+      "outcomes": [
+        "Mais estabilidade e confiança no WhatsApp e Instagram da sua empresa",
+        "Controle total dos seus dados e integrações sem depender de atalhos frágeis",
+        "Base pronta para automatizar atendimento, vendas e anúncios em escala"
+      ],
+      "search_terms": [
+        "App Meta",
+        "Meta Developer",
+        "aplicativo oficial Meta",
+        "homologação Meta",
+        "integração oficial WhatsApp Instagram"
+      ]
     }
   ],
   "legacy_items": [

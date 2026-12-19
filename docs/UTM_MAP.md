@@ -59,12 +59,15 @@ Exemplo de URL compilada:
 - `[utm:checkout-crm-inteligente]` — CRM Comercial Inteligente
 - `[utm:checkout-fluxos-automacao]` — Automação Comercial Primeiro Fluxo
 - `[utm:checkout-dashboard-dados]` — Dashboard Executivo Starter
+- `[utm:checkout-app-meta]` — App Meta Oficial — Desenvolvimento & Homologação
 
 ### Pacotes de Planos (`[utm:plano-<slug>]`)
 - `[utm:plano-agente-sdr]` — Implantação Agente SDR IA
 - `[utm:plano-agents-ia]` — Ecossistema de Agentes de IA
 - `[utm:plano-aquisicao-multicanal]` — Aquisição Multicanal NEØ
 - `[utm:plano-operacao-custom-enterprise]` — Operação Custom Enterprise
+- `[utm:plano-gestao-trafego-meta-ads]` — Gestão de Tráfego // META ADS
+- `[utm:plano-gestao-trafego-tiktok-ads]` — Gestão de Tráfego // TIKTOK ADS
 
 ---
 
