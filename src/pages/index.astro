@@ -17,14 +17,36 @@ const servicos = catalogData.products.filter(
   (p) => p.category === 'Serviço' && !isMeta(p.slug)
 );
 const tickerItems = [
-  'Meta App: NEØFLW ENGINE:one homologado com renovação de acesso a dados e avaliação anual concluídas.',
-  'Meta Tech Provider: infraestrutura oficial WhatsApp Business, Graph API v25.0 e webhooks em operação.',
-  'Instagram Business API: login empresarial e mensageria integrados ao NEØ Growth System.',
-  'TikTok Shop Brasil: porta de entrada oficial para creators, lojistas e catálogo sincronizado.',
-  'Infraestrutura Comercial: agentes de IA, CRM inteligente e operações conectadas para empresas em escala.',
+  {
+    tag: 'VERIFICADO',
+    text: 'NEØ é Meta Tech Provider',
+  },
+  {
+    tag: 'NOVO',
+    text: 'Site Start & Site Profissional',
+  },
+  {
+    tag: 'IA',
+    text: 'Agentes para atendimento e vendas',
+  },
+  {
+    tag: 'INTEGRAÇÃO',
+    text: 'WhatsApp Business API',
+  },
+  {
+    tag: 'E-COMMERCE',
+    text: 'TikTok Shop Brasil',
+  },
+  {
+    tag: 'TECH',
+    text: 'NEØFLW ENGINE:one homologado',
+  },
+  {
+    tag: 'AUTOMAÇÃO',
+    text: 'Instagram conectado ao CRM',
+  },
 ];
-const tickerLoopItems = [...tickerItems, ...tickerItems];
-const pageTitle = 'NEØ FlowOFF Agency · Infraestrutura Comercial & Agentes de IA';
+const pageTitle = 'neøflow.agency · Infraestrutura Comercial & Agentes de IA';
 const pageDescription = 'Agência de engenharia comercial, agentes de IA, WhatsApp Business API oficial (Meta Tech Provider), CRM e automações para empresas no Brasil e no exterior.';
 ---
 
@@ -32,30 +54,72 @@ const pageDescription = 'Agência de engenharia comercial, agentes de IA, WhatsA
   <div class="home-page">
     <!-- TOP TELENOTÍCIAS TICKER BAR (Mídia & Infraestrutura) -->
     <div
-      class="top-telenoticias-bar"
-      style="width: 100vw; position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; background: #0b0b0e; color: #ffffff; padding: 7px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); overflow: hidden; z-index: 1000;"
+      class="home-ticker"
+      role="region"
+      aria-label="Novidades e destaques da neøflow.agency"
     >
-      <div
-        class="digital-ticker-portal"
-        style="position: relative; width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0px, transparent 1px, #000 2px, #000 calc(100% - 2px), transparent calc(100% - 1px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0px, transparent 1px, #000 2px, #000 calc(100% - 2px), transparent calc(100% - 1px), transparent 100%);"
-      >
-        <div
-          class="ticker-track"
-          style="display: flex; width: max-content; animation: ticker-loop 38s linear infinite; gap: 2.5rem;"
-        >
-          {
-            tickerLoopItems.map((item) => (
-              <span style="font-family: var(--mono); font-size: 0.72rem; font-weight: 800; color: #ffffff; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; display: inline-flex; align-items: center; gap: 0.7rem;">
-                <span style="background: var(--acid); color: #000; font-size: 0.58rem; padding: 2px 6px; border-radius: 4px; font-weight: 900; letter-spacing: 0.08em;">
-                  AO VIVO
-                </span>
-                <span>{item}</span>
-                <span style="color: var(--acid); font-size: 0.6rem;">◆</span>
-              </span>
-            ))
-          }
+      <div class="home-ticker__live">
+        <span class="home-ticker__dot" aria-hidden="true"></span>
+        <span>AO VIVO</span>
+      </div>
+
+      <div class="home-ticker__viewport">
+        <div class="home-ticker__track" id="home-ticker-track">
+          <ul class="home-ticker__group">
+            {
+              tickerItems.map((item) => (
+                <li class="home-ticker__item">
+                  <span class="home-ticker__tag">{item.tag}</span>
+                  <span class="home-ticker__text">{item.text}</span>
+                  <span class="home-ticker__sep" aria-hidden="true">◆</span>
+                </li>
+              ))
+            }
+          </ul>
+          <ul class="home-ticker__group" aria-hidden="true">
+            {
+              tickerItems.map((item) => (
+                <li class="home-ticker__item">
+                  <span class="home-ticker__tag">{item.tag}</span>
+                  <span class="home-ticker__text">{item.text}</span>
+                  <span class="home-ticker__sep">◆</span>
+                </li>
+              ))
+            }
+          </ul>
         </div>
       </div>
+
+      <button
+        type="button"
+        class="home-ticker__toggle"
+        id="home-ticker-toggle"
+        aria-label="Pausar notícias ao vivo"
+        aria-pressed="false"
+        title="Pausar notícias ao vivo"
+      >
+        <svg
+          class="home-ticker__icon home-ticker__icon--pause"
+          width="12"
+          height="12"
+          viewBox="0 0 12 12"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <rect x="2.25" y="1.75" width="2.5" height="8.5" rx="0.6"></rect>
+          <rect x="7.25" y="1.75" width="2.5" height="8.5" rx="0.6"></rect>
+        </svg>
+        <svg
+          class="home-ticker__icon home-ticker__icon--play"
+          width="12"
+          height="12"
+          viewBox="0 0 12 12"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M3 1.9a.5.5 0 0 1 .76-.43l6.6 4.1a.5.5 0 0 1 0 .86l-6.6 4.1A.5.5 0 0 1 3 10.1V1.9z"></path>
+        </svg>
+      </button>
     </div>
 
     <!-- HUB HEADER -->
@@ -71,7 +135,7 @@ const pageDescription = 'Agência de engenharia comercial, agentes de IA, WhatsA
       <img
         class="hero-banner-image"
         src="/assets/banners/home/banner-site-services.gif"
-        alt="Neo FlowOFF Agency - infraestrutura comercial com IA, CRM, WhatsApp Business e automações de alta conversão"
+        alt="neøflow.agency - infraestrutura comercial com IA, CRM, WhatsApp Business e automações de alta conversão"
         width="1920"
         height="720"
         loading="eager"
@@ -87,11 +151,11 @@ const pageDescription = 'Agência de engenharia comercial, agentes de IA, WhatsA
           id="home-title"
           class="hero-title hero-title-logo"
           role="img"
-          aria-label="NEØ FlowOFF"
+          aria-label="neøflow.agency"
         >
           <img
             src="/logo_transp.svg"
-            alt="Logotipo Neo FlowOFF Agency - Infraestrutura Comercial & Agentes de IA"
+            alt="Logotipo neøflow.agency - Infraestrutura Comercial & Agentes de IA"
             width="656"
             height="72"
             loading="eager"
@@ -105,7 +169,7 @@ const pageDescription = 'Agência de engenharia comercial, agentes de IA, WhatsA
           </a>
           <a
             class="neo-button neo-button--secondary"
-            href="https://wa.me/5562992744565?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NE%C3%98%20FlowOFF%20e%20gostaria%20de%20falar%20sobre%20minha%20opera%C3%A7%C3%A3o.%20[utm:home-hero]"
+            href="https://wa.me/5562982744565?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NE%C3%98%20FlowOFF%20e%20gostaria%20de%20falar%20sobre%20minha%20opera%C3%A7%C3%A3o.%20[utm:home-hero]"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -207,7 +271,7 @@ const pageDescription = 'Agência de engenharia comercial, agentes de IA, WhatsA
           <div class="partner-proof">
             <img
               src="/assets/badge_meta_tech_provider.webp"
-              alt="Neo FlowOFF Agency - Meta Tech Provider para WhatsApp Business API"
+              alt="neøflow.agency - Meta Tech Provider para WhatsApp Business API"
               loading="lazy"
               decoding="async"
               width="1400"
@@ -332,7 +396,7 @@ const pageDescription = 'Agência de engenharia comercial, agentes de IA, WhatsA
 
           <div class="closing-actions">
             <a
-              href="https://wa.me/5562992744565?text=Ol%C3%A1!%20Gostaria%20de%20mapear%20a%20opera%C3%A7%C3%A3o%20comercial%20da%20minha%20empresa.%20[utm:home-closing]"
+              href="https://wa.me/5562982744565?text=Ol%C3%A1!%20Gostaria%20de%20mapear%20a%20opera%C3%A7%C3%A3o%20comercial%20da%20minha%20empresa.%20[utm:home-closing]"
               target="_blank"
               rel="noopener noreferrer"
               class="neo-button neo-button--dark"
@@ -363,10 +427,298 @@ const pageDescription = 'Agência de engenharia comercial, agentes de IA, WhatsA
         setTimeout(() => toast.remove(), 1300);
       });
     });
+    /* Homepage ticker: proportional speed (~40px/s) and accessible pause/resume */
+    const tickerRoot = document.querySelector<HTMLElement>('.home-ticker');
+    const tickerTrack = document.getElementById('home-ticker-track');
+    const tickerToggle = document.getElementById('home-ticker-toggle') as HTMLButtonElement | null;
+
+    if (tickerRoot && tickerTrack) {
+      const firstGroup = tickerTrack.querySelector<HTMLElement>('.home-ticker__group');
+      const syncTickerSpeed = () => {
+        if (!firstGroup) return;
+        const distance = firstGroup.getBoundingClientRect().width;
+        if (distance > 0) {
+          const pxPerSecond = 40;
+          const duration = Math.max(12, distance / pxPerSecond);
+          tickerTrack.style.setProperty('--home-ticker-duration', `${duration.toFixed(2)}s`);
+        }
+      };
+
+      syncTickerSpeed();
+      window.addEventListener('resize', syncTickerSpeed, { passive: true });
+      document.fonts?.ready.then(syncTickerSpeed);
+
+      if (tickerToggle) {
+        tickerToggle.addEventListener('click', () => {
+          const paused = tickerRoot.classList.toggle('is-paused');
+          const label = paused ? 'Retomar notícias ao vivo' : 'Pausar notícias ao vivo';
+          tickerToggle.setAttribute('aria-pressed', String(paused));
+          tickerToggle.setAttribute('aria-label', label);
+          tickerToggle.setAttribute('title', label);
+        });
+      }
+    }
   </script>
 </Base>
 
 <style>
+  /* ── Homepage Editorial Live Ticker ── */
+  .home-ticker {
+    position: relative;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    width: 100vw;
+    max-width: 100vw;
+    min-height: 34px;
+    margin-inline: calc(50% - 50vw);
+    padding-inline: max(0.75rem, env(safe-area-inset-left)) max(0.5rem, env(safe-area-inset-right));
+    background: var(--neo-carbon);
+    border-bottom: 1px solid rgb(255 255 255 / 10%);
+    color: var(--text);
+    overflow: clip;
+  }
+
+  .home-ticker__live {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding-right: 0.85rem;
+    margin-right: 0.25rem;
+    border-right: 1px solid rgb(255 255 255 / 12%);
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    color: var(--text);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .home-ticker__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--acid);
+    box-shadow: 0 0 0 0 rgb(224 255 0 / 50%);
+    animation: home-ticker-pulse 2.2s ease-in-out infinite;
+  }
+
+  @keyframes home-ticker-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      box-shadow: 0 0 0 0 rgb(224 255 0 / 45%);
+    }
+
+    50% {
+      opacity: 0.6;
+      box-shadow: 0 0 0 4px rgb(224 255 0 / 0%);
+    }
+  }
+
+  .home-ticker__viewport {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 28px,
+      #000 calc(100% - 28px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 28px,
+      #000 calc(100% - 28px),
+      transparent 100%
+    );
+  }
+
+  .home-ticker__track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    will-change: transform;
+    animation: home-ticker-scroll var(--home-ticker-duration, 46s) linear infinite;
+  }
+
+  .home-ticker__group {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .home-ticker__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.45rem;
+    white-space: nowrap;
+  }
+
+  .home-ticker__tag {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    color: var(--acid);
+    text-transform: uppercase;
+  }
+
+  .home-ticker__text {
+    font-family: var(--display);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: rgb(241 238 232 / 94%);
+    white-space: nowrap;
+  }
+
+  .home-ticker__sep {
+    font-size: 0.45rem;
+    line-height: 1;
+    color: rgb(241 238 232 / 28%);
+    margin-inline: 1.15rem 1.45rem;
+    user-select: none;
+  }
+
+  @keyframes home-ticker-scroll {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .home-ticker__viewport:hover .home-ticker__track,
+  .home-ticker__viewport:focus-within .home-ticker__track,
+  .home-ticker.is-paused .home-ticker__track {
+    animation-play-state: paused;
+  }
+
+  .home-ticker__toggle {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin-left: 0.25rem;
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: 4px;
+    background: transparent;
+    color: rgb(241 238 232 / 72%);
+    cursor: pointer;
+    transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .home-ticker__toggle:hover,
+  .home-ticker__toggle:focus-visible {
+    color: var(--acid);
+    border-color: rgb(224 255 0 / 40%);
+    background: rgb(224 255 0 / 8%);
+    outline: none;
+  }
+
+  .home-ticker__toggle:focus-visible {
+    box-shadow: 0 0 0 2px rgb(224 255 0 / 35%);
+  }
+
+  .home-ticker__icon--play {
+    display: none;
+  }
+
+  .home-ticker.is-paused .home-ticker__icon--pause {
+    display: none;
+  }
+
+  .home-ticker.is-paused .home-ticker__icon--play {
+    display: block;
+  }
+
+  @media (min-width: 768px) {
+    .home-ticker {
+      padding-inline: max(1.25rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+    }
+
+    .home-ticker__live {
+      padding-right: 1rem;
+      margin-right: 0.35rem;
+    }
+
+    .home-ticker__viewport {
+      -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        #000 40px,
+        #000 calc(100% - 40px),
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        #000 40px,
+        #000 calc(100% - 40px),
+        transparent 100%
+      );
+    }
+
+    .home-ticker__sep {
+      margin-inline: 1.35rem 1.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-ticker__dot {
+      animation: none;
+    }
+
+    .home-ticker__viewport {
+      overflow-x: auto;
+      scrollbar-width: thin;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .home-ticker__track {
+      animation: none;
+      transform: none;
+      will-change: auto;
+    }
+
+    .home-ticker__group[aria-hidden='true'] {
+      display: none;
+    }
+
+    .home-ticker__group {
+      padding-inline: 0.5rem;
+    }
+
+    .home-ticker__item:last-child .home-ticker__sep {
+      display: none;
+    }
+
+    .home-ticker__toggle {
+      display: none;
+    }
+  }
+
   .engine-app-logo-img {
     width: 32px;
     height: 32px;

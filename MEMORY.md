@@ -1,16 +1,23 @@
 <!-- markdownlint-disable MD003 MD007 MD013 MD022 MD023 MD025 MD029 MD032 MD033 MD034 -->
-# NEO FlowOFF Landing Memory
+# neøflow.agency Landing Memory
 
 ```text
 Status: ACTIVE
 Scope: repository-local
-Last reviewed: 2026-08-23
+Last reviewed: 2026-12-19
 ```
 
 ## Current Decisions
 
+- Marca pública exibida: **`neøflow.agency`** (`neoflowoff.agency` mantido apenas para URLs, domínio, SEO e e-mail).
+- Entidade legal vigente: **`Neo:one Inova Simples (I.s.)`** — **CNPJ: `68.729.237/0001-41`** (substitui razão social e CNPJ legados).
+- Contato WhatsApp oficial: **`+55 62 98274-4565`** (`wa.me/5562982744565`); registro exibido na WABA Meta: **`+55 62 8274-4565`** (`neoone`).
+- Business Portfolio Meta ativo (novo CNPJ): **`Neo:one INOVA Simples I.S`** (`966747715317311`), com System User `neonode` (`61597599541076`, Full access) em `Neo:One Page - I.s.`, `ADS Agentic`, `NEØFLW ENGINE:one` (`1500002841696407`), Pixels/Datasets (`2051453138833455`), conta WhatsApp `Neo:one INOVA Simples I.S` e Messaging account `neoone` (Phone Number ID `1257496907454505`, `asset_id=1088669770361448`).
+- Business Portfolio Meta legado: **`Flowoff Agency`** (`227957544965390`), proprietário da página `Neoflw Agency` e do Instagram `@neoflw.agency` (`17841408872279531`), já conectado ao WhatsApp `neoone`.
+- Catálogo Meta / WhatsApp Manager: **`neøflow.agency — Serviços e Planos`** criado em `966747715317311` (`Professional services`), conectado ao `neoone` (`1088669770361448`) e alimentado por `https://neoflowoff.agency/meta_catalog_feed.csv` (14 itens: 4 planos + 10 serviços).
+- App de Ads / CAPI: **`NEØFLW // Ads Manager`** (`470678155999569`) separado do `NEØFLW ENGINE:one` para envio server-side (CAPI) ao Dataset/Pixel `2051453138833455`.
 - App ID canônico Meta: `1500002841696407` (`NEØFLW ENGINE:one`), com avaliação anual e renovação de acesso a dados aprovadas.
-- Instagram Business API Account ID: `17841408872279531`, Business ID `227957544965390`.
+- Instagram Business API Account ID: `17841408872279531` (owned by `227957544965390`).
 - Graph API public SDK version: `v25.0`.
 - Facebook Login for Business Configuration ID: `1322930417561011`.
 - Legal/App Review public pages are `/privacy/`, `/terms/` and `/excluir-dados/`.

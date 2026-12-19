@@ -8,7 +8,7 @@
 Status: ATIVO & SINCRONIZADO
 Runtime: Astro static + Cloudflare Pages Functions + FlowPay
 Domínio Canônico: https://neoflowoff.agency
-Última Atualização: 2026-12-18
+Última Atualização: 2026-12-19
 ============================================================
 ```
 
@@ -98,7 +98,7 @@ e os **próximos passos de arquitetura**.
 - [ ] **5.1. Chat IA no Site (Drawer Inline no Menu Hambúrguer):**
   - Adotar formato `Drawer Inline` dentro do menu móvel (sem floating widget invasivo e sem afetar métricas de LCP).
   - Chamada via backend próprio para OpenAI (sem expor API key no bundle estático).
-  - Handoff direto para WhatsApp comercial `+55 62 99274-4565`.
+  - Handoff direto para WhatsApp comercial `+55 62 98274-4565`.
 - [ ] **5.2. Instagram Business API & Direct Messages:**
   - Webhooks de mensagens diretas (DMs), menções e comentários vinculados ao App ID `1500002841696407` e conta `17841408872279531`.
   - Roteamento automatizado de leads qualificados para Agentes SDR IA.
@@ -110,10 +110,10 @@ e os **próximos passos de arquitetura**.
 ## 6. Critérios de Conclusão (Definition of Done)
 
 Para qualquer alteração futura neste repositório:
-1. `pnpm run build` deve compilar 21 rotas estáticas sem erros.
+1. `pnpm run build` deve compilar 23 páginas estáticas (22 rotas públicas + `404.html`) sem erros.
 2. `./node_modules/.bin/stylelint 'src/styles/**/*.css'` deve passar sem alertas de CSS.
-3. Feeds de catálogo (`meta_catalog_feed.csv` e `tiktok_generic_catalog_feed.csv`) devem ser gerados com 12 itens sincronizados.
-4. Suíte de testes server-side (`node --test tests/*.test.js`) deve passar 100% dos testes (11/11).
+3. Feeds de catálogo (`meta_catalog_feed.csv` e `tiktok_generic_catalog_feed.csv`) devem ser gerados com 14 itens sincronizados (4 planos + 10 serviços).
+4. Suíte de testes server-side (`node --test tests/data-deletion-and-ssr.test.js tests/embedded-signup-storage.test.js tests/meta-webhook.test.js`) deve passar 100% dos testes.
 5. Deploy publicado via `make deploy` na Cloudflare Pages.
 
 ```text

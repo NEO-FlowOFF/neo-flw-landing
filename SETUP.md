@@ -49,7 +49,7 @@ neo-flw-landing/
 │   ├── llms.txt             # mapa público para agentes de IA
 │   ├── manifest.webmanifest # manifesto PWA
 │   ├── robots.txt           # política de crawlers e IA
-│   ├── sitemap.xml          # sitemap XML com as 21 rotas públicas
+│   ├── sitemap.xml          # sitemap XML com as 22 URLs públicas
 │   ├── meta_catalog_feed.csv
 │   ├── tiktok_generic_catalog_feed.csv
 │   └── sw.js                # service worker conservador
@@ -130,7 +130,7 @@ pnpm run build
 
 O Astro gera rotas estáticas. O `dist/` é artefato — não edite como fonte.
 
-Rotas geradas no build atual (21 páginas estáticas):
+Rotas geradas no build atual (23 páginas estáticas = 22 rotas públicas + `/404.html`):
 
 ```text
 /                            home
@@ -138,7 +138,7 @@ Rotas geradas no build atual (21 páginas estáticas):
 /sobre/                      página institucional da agência e fundador
 /tiktok-shop/                porta de entrada para creators e lojistas
 /planos/[slug]/              4 planos de operações conectadas
-/checkout/[slug]/            8 serviços de implementação unitária
+/checkout/[slug]/            10 serviços de implementação unitária
 /conectar-whatsapp/          conector WhatsApp via Meta (app NEØFLW ENGINE:one)
 /privacy/                    política de privacidade pública
 /terms/                      termos de serviço
@@ -234,9 +234,14 @@ cp .env.example .env
 
 > Nunca commite `.env`. Credenciais e secrets devem ficar fora do bundle.
 
+O endpoint `functions/api/validate-key.js` (`POST /api/validate-key`) exige
+`WABA_GATE_SECRET` no ambiente server-side da Cloudflare para validar chaves
+de ativação do Access Gate (`/conectar-whatsapp/`) via HMAC-SHA256
+(fail-closed com HTTP `503` se ausente).
+
 O endpoint `functions/api/meta/data-deletion.js` exige `META_APP_SECRET`
 no ambiente server-side para validar `signed_request` HMAC SHA-256.
-Não exponha esse valor em HTML, logs ou scripts públicos.
+Não exponha esses valores em HTML, logs ou scripts públicos.
 
 O endpoint local `functions/api/meta-webhook.js` e as rotas abaixo são
 superfícies legadas de migração/App Review. Não configurá-las como runtime

@@ -256,7 +256,7 @@ window.launchWhatsAppSignup = function () {
     function (response) {
       if (response?.authResponse) {
         setSignupStatus(
-          'Confirmando vinculação segura com o backend da NEØ FlowOFF...',
+          'Confirmando vinculação segura com o backend da neøflow.agency...',
           'info'
         );
         confirmEmbeddedSignup(response.authResponse)

@@ -1008,6 +1008,15 @@ O app de Ads deve seguir processo separado de permissões, revisão, onboarding 
 16. **App Ads `470678155999569`:** pendente de confirmação técnica
 17. **Nenhum app deve entrar em Live antes dos bloqueadores de segurança e operação**
 
+### Atualização auditada (2026-12-19 — sem apagar histórico acima)
+
+- **Business Portfolio ativo (nova entidade legal):** `Neo:one INOVA Simples I.S` — ID **`966747715317311`** (`CNPJ 68.729.237/0001-41`).
+- **System User ativo:** `neonode` — ID **`61597599541076`** (Full access em `Neo:One Page - I.s.`, `ADS Agentic`, `NEØFLW ENGINE:one`, Pixels/Datasets, `Neo:one INOVA Simples I.S` e `neoone`).
+- **WhatsApp `neoone` ativo:** `+55 62 8274-4565`, **Phone Number ID `1257496907454505`**, `asset_id=1088669770361448`, Status `Connected`, Quality `High`, limite `250 Customers/24hr`, conectado ao IG `@neoflw.agency`.
+- **Business Portfolio legado mantido para propriedade de ativos:** `Flowoff Agency` — ID **`227957544965390`** (dono da página `Neoflw Agency` e do IG `@neoflw.agency` `17841408872279531`).
+- **Catálogo WhatsApp Manager conectado:** `neøflow.agency — Serviços e Planos` (`Professional services`), vinculado ao `neoone` (`1088669770361448`) e alimentado pelo feed `https://neoflowoff.agency/meta_catalog_feed.csv` (14 itens).
+- **Nota operacional:** confirmar no backend `neo-provider-messaging` (Railway) se `META_BUSINESS_ID` e `PHONE_NUMBER_ID` apontam para `966747715317311` / `1257496907454505` em vez dos IDs congelados antigos (`227957544965390` / `1076704612201643`).
+
 ---
 
 ## 16. Entrega esperada do Agent Dev

@@ -26,7 +26,7 @@ Security reports for this repository should focus on:
 
 ## Out Of Scope
 
-The following systems may be part of the wider NEO FlowOFF ecosystem,
+The following systems may be part of the wider neøflow.agency ecosystem,
 but are not owned by this checkout:
 
 - sovereign backend services

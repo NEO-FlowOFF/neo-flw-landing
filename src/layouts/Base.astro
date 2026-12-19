@@ -11,10 +11,10 @@ const canonicalUrl = new URL(Astro.url.pathname, platformBaseUrl).toString();
 const ogImageUrl = Astro.props.ogImage
   ? new URL(String(Astro.props.ogImage), platformBaseUrl).toString()
   : new URL('/assets/og-image.png', platformBaseUrl).toString();
-const ogImageAlt = Astro.props.ogImageAlt || 'Neo FlowOFF Agency - Infraestrutura Comercial, CRM e Agentes de IA';
-const brandOfficialName = 'NEØ FlowOFF';
-const brandSearchName = 'Neo FlowOFF Agency';
-const brandAlternateNames = [brandOfficialName, 'NeoFlowOFF', 'NEO FlowOFF', 'neoflowoff.agency', 'Neo Protocol Node', 'Neo Protocol'];
+const ogImageAlt = Astro.props.ogImageAlt || 'neøflow.agency - Infraestrutura Comercial, CRM e Agentes de IA';
+const brandOfficialName = 'neøflow.agency';
+const brandSearchName = 'neøflow.agency';
+const brandAlternateNames = [brandOfficialName, 'neoflowoff.agency', 'Neo Protocol Node', 'Neo Protocol'];
 const brandCategoryDescription = 'Infraestrutura Comercial, Automação de Processos, Integração de CRM e Agentes de IA Customizados para Empresas no Brasil e no Exterior.';
 const title = Astro.props.title || uiTexts.meta.default_title;
 const description = Astro.props.description || uiTexts.meta.default_description;
@@ -101,7 +101,8 @@ const jsonLd = {
       '@id': `${platformBaseUrl}/#organization`,
       name: brandSearchName,
       alternateName: brandAlternateNames,
-      legalName: 'Flowoff Marketing e Assessoria Digital LTDA',
+      legalName: 'Neo:one Inova Simples (I.s.)',
+      taxID: '68.729.237/0001-41',
       url: platformBaseUrl,
       logo: {
         '@type': 'ImageObject',
@@ -109,12 +110,12 @@ const jsonLd = {
         contentUrl: `${platformBaseUrl}/icon-512.png`,
         width: 512,
         height: 512,
-        caption: 'Logotipo Neo FlowOFF Agency'
+        caption: 'Logotipo neøflow.agency'
       },
       image: ogImageUrl,
-      description: `Neo FlowOFF Agency, marca ${brandOfficialName}, atua com ${brandCategoryDescription}`,
+      description: `${brandOfficialName} atua com ${brandCategoryDescription}`,
       slogan: 'Marketing com infraestrutura.',
-      telephone: '+55-62-992744565',
+      telephone: '+55-62-982744565',
       email: 'neo@neoprotocol.org',
       priceRange: '$$',
       address: {
@@ -142,12 +143,12 @@ const jsonLd = {
       sameAs: [
         'https://neoflowoff.agency',
         'https://neoprotocol.org',
-        'https://wa.me/5562992744565'
+        'https://wa.me/5562982744565'
       ],
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'customer support',
-        telephone: '+55-62-992744565',
+        telephone: '+55-62-982744565',
         email: 'neo@neoprotocol.org',
         availableLanguage: ['pt-BR', 'en']
       }

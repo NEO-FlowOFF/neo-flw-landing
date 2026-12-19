@@ -54,11 +54,12 @@ O fluxo publico de `/conectar-whatsapp/` usa Facebook Login for Business com Con
 /sobre/                      página institucional da agência e fundador
 /tiktok-shop/                porta de entrada para creators e lojistas
 /planos/[slug]/              4 planos de operações conectadas
-/checkout/[slug]/            8 serviços de implementação unitária
+/checkout/[slug]/            10 serviços de implementação unitária
 /conectar-whatsapp/          conector WhatsApp via Meta com Access Gate
 /privacy/                    política de privacidade pública
 /terms/                      termos de serviço
 /excluir-dados/              instruções de exclusão de dados e LGPD
+/api/validate-key            validação server-side da chave do Access Gate (POST, HMAC-SHA256)
 /api/meta/data-deletion      callback técnico server-side Meta
 ```
 
@@ -94,24 +95,29 @@ PROVIDER CONNECTOR  Meta Business Messaging
 sequenceDiagram
     actor Client
     participant Connector as conectar-whatsapp
+    participant GateAPI as POST /api/validate-key
     participant Session as sessionStorage
     participant Meta as Meta
 
     Client->>Connector: Open connector page
     Connector->>Session: Read neo_waba_auth
     alt Valid auth query or session key
+        Connector->>GateAPI: Verify key (HMAC-SHA256 / WABA_GATE_SECRET)
+        GateAPI-->>Connector: { valid: true }
         Connector->>Connector: unlockGateUI
         Client->>Connector: Enter display name
         Client->>Meta: launchWhatsAppSignup
     else No valid key
         Connector->>Connector: lockGateUI
         Client->>Connector: Submit access key
-        Connector->>Connector: isValidAccessKey
+        Connector->>GateAPI: Verify key (HMAC-SHA256 / WABA_GATE_SECRET)
         alt Key accepted
+            GateAPI-->>Connector: { valid: true }
             Connector->>Session: Store neo_waba_auth
             Connector->>Connector: unlockGateUI
             Client->>Meta: launchWhatsAppSignup
-        else Key rejected
+        else Key rejected or gate not configured (503)
+            GateAPI-->>Connector: { valid: false }
             Connector->>Connector: Show validation error
         end
     end

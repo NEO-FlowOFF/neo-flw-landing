@@ -199,7 +199,7 @@ Quando um cliente conclui um Flow no WhatsApp, a Meta dispara um evento de webho
           "value": {
             "messaging_product": "whatsapp",
             "metadata": {
-              "display_phone_number": "5562992744565",
+              "display_phone_number": "5562982744565",
               "phone_number_id": "YOUR_PHONE_NUMBER_ID"
             },
             "messages": [
