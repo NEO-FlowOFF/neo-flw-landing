@@ -12,7 +12,10 @@ function json(body, status = 200) {
 
 function base64UrlDecode(input) {
   const normalized = input.replace(/-/g, '+').replace(/_/g, '/');
-  const padded = normalized.padEnd(normalized.length + ((4 - (normalized.length % 4)) % 4), '=');
+  const padded = normalized.padEnd(
+    normalized.length + ((4 - (normalized.length % 4)) % 4),
+    '='
+  );
   const binary = atob(padded);
   const bytes = new Uint8Array(binary.length);
 
@@ -44,7 +47,10 @@ async function parseSignedRequest(signedRequest, appSecret) {
     return { error: 'invalid_signed_request_payload' };
   }
 
-  if (payload.algorithm && String(payload.algorithm).toUpperCase() !== 'HMAC-SHA256') {
+  if (
+    payload.algorithm &&
+    String(payload.algorithm).toUpperCase() !== 'HMAC-SHA256'
+  ) {
     return { error: 'unsupported_signed_request_algorithm' };
   }
 
@@ -76,10 +82,15 @@ async function extractSignedRequest(request) {
 
   if (contentType.includes('application/json')) {
     const body = await request.json().catch(() => ({}));
-    return typeof body.signed_request === 'string' ? body.signed_request.trim() : '';
+    return typeof body.signed_request === 'string'
+      ? body.signed_request.trim()
+      : '';
   }
 
-  if (contentType.includes('application/x-www-form-urlencoded') || contentType.includes('multipart/form-data')) {
+  if (
+    contentType.includes('application/x-www-form-urlencoded') ||
+    contentType.includes('multipart/form-data')
+  ) {
     const form = await request.formData();
     const value = form.get('signed_request');
     return typeof value === 'string' ? value.trim() : '';
@@ -90,7 +101,12 @@ async function extractSignedRequest(request) {
   return (params.get('signed_request') || '').trim();
 }
 
-async function forwardDeletionRequest({ env, payload, confirmationCode, statusUrl }) {
+async function forwardDeletionRequest({
+  env,
+  payload,
+  confirmationCode,
+  statusUrl,
+}) {
   const response = await fetch(env.META_DATA_DELETION_FORWARD_URL, {
     method: 'POST',
     headers: {
@@ -113,7 +129,12 @@ async function forwardDeletionRequest({ env, payload, confirmationCode, statusUr
   return { ok: true };
 }
 
-async function queueDeletionRequest({ env, payload, confirmationCode, statusUrl }) {
+async function queueDeletionRequest({
+  env,
+  payload,
+  confirmationCode,
+  statusUrl,
+}) {
   const kv = env.META_DELETION_REQUESTS;
   if (!kv?.put) {
     return { error: 'secure_deletion_handler_not_configured' };
@@ -155,7 +176,7 @@ export async function onRequestHead() {
   });
 }
 
-export async function onRequestGet(context) {
+export async function onRequestGet() {
   return json({
     status: 'ok',
   });
@@ -181,7 +202,10 @@ export async function onRequestPost(context) {
   const confirmationCode = crypto.randomUUID();
   const statusUrl = `https://neoflowoff.agency/excluir-dados?code=${encodeURIComponent(confirmationCode)}`;
 
-  if (env.META_DATA_DELETION_FORWARD_URL && env.META_DATA_DELETION_FORWARD_SECRET) {
+  if (
+    env.META_DATA_DELETION_FORWARD_URL &&
+    env.META_DATA_DELETION_FORWARD_SECRET
+  ) {
     const forwarded = await forwardDeletionRequest({
       env,
       payload: parsed.payload,
