@@ -17,7 +17,7 @@
     "cookie": "^1.0.2",
     "stylelint": "^17.14.1",
     "stylelint-config-standard": "^40.0.0",
-    "typescript": "^7.0.2",
+    "typescript": "^6.0.3",
     "wrangler": "^4.128.0"
   },
   "keywords": [],

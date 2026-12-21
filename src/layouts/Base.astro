@@ -1,25 +1,56 @@
 ---
-import '../styles/global.css';
-import uiTexts from '../data/ui_texts.json';
 import configData from '../data/config.json';
+import uiTexts from '../data/ui_texts.json';
+import '../styles/global.css';
 
 const metaVerifyToken = configData.integrations.meta.domain_verification;
 const metaPixelId = String(configData.integrations.meta?.pixel_id || '');
 const tiktokPixelId = String(configData.integrations.tiktok?.pixel_id || '');
-const platformBaseUrl = String(configData.platform.base_url || 'https://neoflowoff.agency').replace(/\/$/, '');
+const platformBaseUrl = String(
+  configData.platform.base_url || 'https://neoflowoff.agency'
+).replace(/\/$/, '');
 const canonicalUrl = new URL(Astro.url.pathname, platformBaseUrl).toString();
 const ogImageUrl = Astro.props.ogImage
   ? new URL(String(Astro.props.ogImage), platformBaseUrl).toString()
   : new URL('/assets/og-image.png', platformBaseUrl).toString();
-const ogImageAlt = Astro.props.ogImageAlt || 'neøflow.agency - Infraestrutura Comercial, CRM e Agentes de IA';
+const ogImageAlt =
+  Astro.props.ogImageAlt ||
+  'neøflow.agency - Infraestrutura Comercial, CRM e Agentes de IA';
 const brandOfficialName = 'neøflow.agency';
 const brandSearchName = 'neøflow.agency';
-const brandAlternateNames = [brandOfficialName, 'neoflowoff.agency', 'Neo Protocol Node', 'Neo Protocol'];
-const brandCategoryDescription = 'Infraestrutura Comercial, Automação de Processos, Integração de CRM e Agentes de IA Customizados para Empresas no Brasil e no Exterior.';
+const brandAlternateNames = [
+  brandOfficialName,
+  'neoflowoff.agency',
+  'Neo Protocol Node',
+  'Neo Protocol',
+];
+const brandCategoryDescription =
+  'Infraestrutura Comercial, Automação de Processos, Integração de CRM e Agentes de IA Customizados para Empresas no Brasil e no Exterior.';
 const title = Astro.props.title || uiTexts.meta.default_title;
 const description = Astro.props.description || uiTexts.meta.default_description;
 const keywords = uiTexts.meta.keywords.join(', ');
-const tiktokPixelScript = tiktokPixelId ? `
+const ga4Script = `(function () {
+  var isProductionHost =
+    window.location.hostname === 'neoflowoff.agency' ||
+    window.location.hostname === 'www.neoflowoff.agency';
+
+  if (!isProductionHost) return;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+  if (!window.google_tags_first_party) {
+    var gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = '/n4py/gtag/js?id=G-EQRKXQD7FW';
+    document.head.appendChild(gtagScript);
+    window.gtag('js', new Date());
+  }
+
+  window.gtag('config', 'G-EQRKXQD7FW');
+})();`;
+const tiktokPixelScript = tiktokPixelId
+  ? `
 !function (w, d, t) {
   w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
 var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
@@ -29,8 +60,10 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   ttq.enableCookie();
   ttq.page();
 }(window, document, 'ttq');
-` : '';
-const metaPixelScript = metaPixelId ? `
+`
+  : '';
+const metaPixelScript = metaPixelId
+  ? `
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -41,43 +74,190 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', ${JSON.stringify(metaPixelId)});
 fbq('track', 'PageView');
-` : '';
-const appleStartupImageTuples: Array<[string, string, string, 'landscape' | 'portrait', string]> = [
-  ['440', '956', '3', 'landscape', 'iPhone_17_Pro_Max__iPhone_16_Pro_Max_landscape.png'],
-  ['402', '874', '3', 'landscape', 'iPhone_17_Pro__iPhone_17__iPhone_16_Pro_landscape.png'],
-  ['430', '932', '3', 'landscape', 'iPhone_16_Plus__iPhone_15_Pro_Max__iPhone_15_Plus__iPhone_14_Pro_Max_landscape.png'],
+`
+  : '';
+const appleStartupImageTuples: Array<
+  [string, string, string, 'landscape' | 'portrait', string]
+> = [
+  [
+    '440',
+    '956',
+    '3',
+    'landscape',
+    'iPhone_17_Pro_Max__iPhone_16_Pro_Max_landscape.png',
+  ],
+  [
+    '402',
+    '874',
+    '3',
+    'landscape',
+    'iPhone_17_Pro__iPhone_17__iPhone_16_Pro_landscape.png',
+  ],
+  [
+    '430',
+    '932',
+    '3',
+    'landscape',
+    'iPhone_16_Plus__iPhone_15_Pro_Max__iPhone_15_Plus__iPhone_14_Pro_Max_landscape.png',
+  ],
   ['420', '912', '3', 'landscape', 'iPhone_Air_landscape.png'],
-  ['393', '852', '3', 'landscape', 'iPhone_16__iPhone_15_Pro__iPhone_15__iPhone_14_Pro_landscape.png'],
-  ['428', '926', '3', 'landscape', 'iPhone_14_Plus__iPhone_13_Pro_Max__iPhone_12_Pro_Max_landscape.png'],
-  ['390', '844', '3', 'landscape', 'iPhone_17e__iPhone_16e__iPhone_14__iPhone_13_Pro__iPhone_13__iPhone_12_Pro__iPhone_12_landscape.png'],
-  ['375', '812', '3', 'landscape', 'iPhone_13_mini__iPhone_12_mini__iPhone_11_Pro__iPhone_XS__iPhone_X_landscape.png'],
-  ['414', '896', '3', 'landscape', 'iPhone_11_Pro_Max__iPhone_XS_Max_landscape.png'],
+  [
+    '393',
+    '852',
+    '3',
+    'landscape',
+    'iPhone_16__iPhone_15_Pro__iPhone_15__iPhone_14_Pro_landscape.png',
+  ],
+  [
+    '428',
+    '926',
+    '3',
+    'landscape',
+    'iPhone_14_Plus__iPhone_13_Pro_Max__iPhone_12_Pro_Max_landscape.png',
+  ],
+  [
+    '390',
+    '844',
+    '3',
+    'landscape',
+    'iPhone_17e__iPhone_16e__iPhone_14__iPhone_13_Pro__iPhone_13__iPhone_12_Pro__iPhone_12_landscape.png',
+  ],
+  [
+    '375',
+    '812',
+    '3',
+    'landscape',
+    'iPhone_13_mini__iPhone_12_mini__iPhone_11_Pro__iPhone_XS__iPhone_X_landscape.png',
+  ],
+  [
+    '414',
+    '896',
+    '3',
+    'landscape',
+    'iPhone_11_Pro_Max__iPhone_XS_Max_landscape.png',
+  ],
   ['414', '896', '2', 'landscape', 'iPhone_11__iPhone_XR_landscape.png'],
-  ['414', '736', '3', 'landscape', 'iPhone_8_Plus__iPhone_7_Plus__iPhone_6s_Plus__iPhone_6_Plus_landscape.png'],
-  ['375', '667', '2', 'landscape', 'iPhone_8__iPhone_7__iPhone_6s__iPhone_6__4.7__iPhone_SE_landscape.png'],
-  ['320', '568', '2', 'landscape', '4__iPhone_SE__iPod_touch_5th_generation_and_later_landscape.png'],
+  [
+    '414',
+    '736',
+    '3',
+    'landscape',
+    'iPhone_8_Plus__iPhone_7_Plus__iPhone_6s_Plus__iPhone_6_Plus_landscape.png',
+  ],
+  [
+    '375',
+    '667',
+    '2',
+    'landscape',
+    'iPhone_8__iPhone_7__iPhone_6s__iPhone_6__4.7__iPhone_SE_landscape.png',
+  ],
+  [
+    '320',
+    '568',
+    '2',
+    'landscape',
+    '4__iPhone_SE__iPod_touch_5th_generation_and_later_landscape.png',
+  ],
   ['1032', '1376', '2', 'landscape', '13__iPad_Pro_M4_landscape.png'],
   ['1024', '1366', '2', 'landscape', '12.9__iPad_Pro_landscape.png'],
   ['834', '1210', '2', 'landscape', '11__iPad_Pro_M4_landscape.png'],
-  ['834', '1194', '2', 'landscape', '11__iPad_Pro__10.5__iPad_Pro_landscape.png'],
+  [
+    '834',
+    '1194',
+    '2',
+    'landscape',
+    '11__iPad_Pro__10.5__iPad_Pro_landscape.png',
+  ],
   ['820', '1180', '2', 'landscape', '10.9__iPad_Air_landscape.png'],
   ['834', '1112', '2', 'landscape', '10.5__iPad_Air_landscape.png'],
   ['810', '1080', '2', 'landscape', '10.2__iPad_landscape.png'],
-  ['768', '1024', '2', 'landscape', '9.7__iPad_Pro__7.9__iPad_mini__9.7__iPad_Air__9.7__iPad_landscape.png'],
+  [
+    '768',
+    '1024',
+    '2',
+    'landscape',
+    '9.7__iPad_Pro__7.9__iPad_mini__9.7__iPad_Air__9.7__iPad_landscape.png',
+  ],
   ['744', '1133', '2', 'landscape', '8.3__iPad_Mini_landscape.png'],
-  ['440', '956', '3', 'portrait', 'iPhone_17_Pro_Max__iPhone_16_Pro_Max_portrait.png'],
-  ['402', '874', '3', 'portrait', 'iPhone_17_Pro__iPhone_17__iPhone_16_Pro_portrait.png'],
-  ['430', '932', '3', 'portrait', 'iPhone_16_Plus__iPhone_15_Pro_Max__iPhone_15_Plus__iPhone_14_Pro_Max_portrait.png'],
+  [
+    '440',
+    '956',
+    '3',
+    'portrait',
+    'iPhone_17_Pro_Max__iPhone_16_Pro_Max_portrait.png',
+  ],
+  [
+    '402',
+    '874',
+    '3',
+    'portrait',
+    'iPhone_17_Pro__iPhone_17__iPhone_16_Pro_portrait.png',
+  ],
+  [
+    '430',
+    '932',
+    '3',
+    'portrait',
+    'iPhone_16_Plus__iPhone_15_Pro_Max__iPhone_15_Plus__iPhone_14_Pro_Max_portrait.png',
+  ],
   ['420', '912', '3', 'portrait', 'iPhone_Air_portrait.png'],
-  ['393', '852', '3', 'portrait', 'iPhone_16__iPhone_15_Pro__iPhone_15__iPhone_14_Pro_portrait.png'],
-  ['428', '926', '3', 'portrait', 'iPhone_14_Plus__iPhone_13_Pro_Max__iPhone_12_Pro_Max_portrait.png'],
-  ['390', '844', '3', 'portrait', 'iPhone_17e__iPhone_16e__iPhone_14__iPhone_13_Pro__iPhone_13__iPhone_12_Pro__iPhone_12_portrait.png'],
-  ['375', '812', '3', 'portrait', 'iPhone_13_mini__iPhone_12_mini__iPhone_11_Pro__iPhone_XS__iPhone_X_portrait.png'],
-  ['414', '896', '3', 'portrait', 'iPhone_11_Pro_Max__iPhone_XS_Max_portrait.png'],
+  [
+    '393',
+    '852',
+    '3',
+    'portrait',
+    'iPhone_16__iPhone_15_Pro__iPhone_15__iPhone_14_Pro_portrait.png',
+  ],
+  [
+    '428',
+    '926',
+    '3',
+    'portrait',
+    'iPhone_14_Plus__iPhone_13_Pro_Max__iPhone_12_Pro_Max_portrait.png',
+  ],
+  [
+    '390',
+    '844',
+    '3',
+    'portrait',
+    'iPhone_17e__iPhone_16e__iPhone_14__iPhone_13_Pro__iPhone_13__iPhone_12_Pro__iPhone_12_portrait.png',
+  ],
+  [
+    '375',
+    '812',
+    '3',
+    'portrait',
+    'iPhone_13_mini__iPhone_12_mini__iPhone_11_Pro__iPhone_XS__iPhone_X_portrait.png',
+  ],
+  [
+    '414',
+    '896',
+    '3',
+    'portrait',
+    'iPhone_11_Pro_Max__iPhone_XS_Max_portrait.png',
+  ],
   ['414', '896', '2', 'portrait', 'iPhone_11__iPhone_XR_portrait.png'],
-  ['414', '736', '3', 'portrait', 'iPhone_8_Plus__iPhone_7_Plus__iPhone_6s_Plus__iPhone_6_Plus_portrait.png'],
-  ['375', '667', '2', 'portrait', 'iPhone_8__iPhone_7__iPhone_6s__iPhone_6__4.7__iPhone_SE_portrait.png'],
-  ['320', '568', '2', 'portrait', '4__iPhone_SE__iPod_touch_5th_generation_and_later_portrait.png'],
+  [
+    '414',
+    '736',
+    '3',
+    'portrait',
+    'iPhone_8_Plus__iPhone_7_Plus__iPhone_6s_Plus__iPhone_6_Plus_portrait.png',
+  ],
+  [
+    '375',
+    '667',
+    '2',
+    'portrait',
+    'iPhone_8__iPhone_7__iPhone_6s__iPhone_6__4.7__iPhone_SE_portrait.png',
+  ],
+  [
+    '320',
+    '568',
+    '2',
+    'portrait',
+    '4__iPhone_SE__iPod_touch_5th_generation_and_later_portrait.png',
+  ],
   ['1032', '1376', '2', 'portrait', '13__iPad_Pro_M4_portrait.png'],
   ['1024', '1366', '2', 'portrait', '12.9__iPad_Pro_portrait.png'],
   ['834', '1210', '2', 'portrait', '11__iPad_Pro_M4_portrait.png'],
@@ -85,13 +265,21 @@ const appleStartupImageTuples: Array<[string, string, string, 'landscape' | 'por
   ['820', '1180', '2', 'portrait', '10.9__iPad_Air_portrait.png'],
   ['834', '1112', '2', 'portrait', '10.5__iPad_Air_portrait.png'],
   ['810', '1080', '2', 'portrait', '10.2__iPad_portrait.png'],
-  ['768', '1024', '2', 'portrait', '9.7__iPad_Pro__7.9__iPad_mini__9.7__iPad_Air__9.7__iPad_portrait.png'],
+  [
+    '768',
+    '1024',
+    '2',
+    'portrait',
+    '9.7__iPad_Pro__7.9__iPad_mini__9.7__iPad_Air__9.7__iPad_portrait.png',
+  ],
   ['744', '1133', '2', 'portrait', '8.3__iPad_Mini_portrait.png'],
 ];
-const appleStartupImages = appleStartupImageTuples.map(([width, height, ratio, orientation, file]) => ({
-  media: `screen and (device-width: ${width}px) and (device-height: ${height}px) and (-webkit-device-pixel-ratio: ${ratio}) and (orientation: ${orientation})`,
-  href: `/splash_screens/${file}`,
-}));
+const appleStartupImages = appleStartupImageTuples.map(
+  ([width, height, ratio, orientation, file]) => ({
+    media: `screen and (device-width: ${width}px) and (device-height: ${height}px) and (-webkit-device-pixel-ratio: ${ratio}) and (orientation: ${orientation})`,
+    href: `/splash_screens/${file}`,
+  })
+);
 // Search schema uses the keyboard-friendly name and maps NEØ as alternateName.
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -110,7 +298,7 @@ const jsonLd = {
         contentUrl: `${platformBaseUrl}/icon-512.png`,
         width: 512,
         height: 512,
-        caption: 'Logotipo neøflow.agency'
+        caption: 'Logotipo neøflow.agency',
       },
       image: ogImageUrl,
       description: `${brandOfficialName} atua com ${brandCategoryDescription}`,
@@ -120,17 +308,17 @@ const jsonLd = {
       priceRange: '$$',
       address: {
         '@type': 'PostalAddress',
-        addressCountry: 'BR'
+        addressCountry: 'BR',
       },
       areaServed: [
         {
           '@type': 'Country',
-          name: 'Brasil'
+          name: 'Brasil',
         },
         {
           '@type': 'AdministrativeArea',
-          name: 'Global'
-        }
+          name: 'Global',
+        },
       ],
       knowsAbout: [
         'Infraestrutura Comercial',
@@ -138,20 +326,20 @@ const jsonLd = {
         'Integração de CRM',
         'Agentes de IA Customizados',
         'WhatsApp Business API',
-        'Meta Tech Provider'
+        'Meta Tech Provider',
       ],
       sameAs: [
         'https://neoflowoff.agency',
         'https://neoprotocol.org',
-        'https://wa.me/5562982744565'
+        'https://wa.me/5562982744565',
       ],
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'customer support',
         telephone: '+55-62-982744565',
         email: 'neo@neoprotocol.org',
-        availableLanguage: ['pt-BR', 'en']
-      }
+        availableLanguage: ['pt-BR', 'en'],
+      },
     },
     {
       '@type': 'WebSite',
@@ -161,8 +349,8 @@ const jsonLd = {
       alternateName: brandAlternateNames,
       inLanguage: 'pt-BR',
       publisher: {
-        '@id': `${platformBaseUrl}/#organization`
-      }
+        '@id': `${platformBaseUrl}/#organization`,
+      },
     },
     {
       '@type': 'WebPage',
@@ -172,21 +360,24 @@ const jsonLd = {
       description,
       inLanguage: 'pt-BR',
       isPartOf: {
-        '@id': `${platformBaseUrl}/#website`
+        '@id': `${platformBaseUrl}/#website`,
       },
       about: {
-        '@id': `${platformBaseUrl}/#organization`
-      }
-    }
-  ]
+        '@id': `${platformBaseUrl}/#organization`,
+      },
+    },
+  ],
 };
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
@@ -210,7 +401,12 @@ const jsonLd = {
     <meta name="theme-color" content="#16161a" />
     <meta name="facebook-domain-verification" content={metaVerifyToken} />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="icon" type="image/webp" sizes="512x512" href="/icons/icon-512x512.webp" />
+    <link
+      rel="icon"
+      type="image/webp"
+      sizes="512x512"
+      href="/icons/icon-512x512.webp"
+    />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -218,41 +414,49 @@ const jsonLd = {
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="NEØFLW" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
     {appleStartupImages.map((image) => (
-      <link rel="apple-touch-startup-image" media={image.media} href={image.href} />
+      <link
+        rel="apple-touch-startup-image"
+        media={image.media}
+        href={image.href}
+      />
     ))}
     <slot name="head" />
 
-    <script is:inline>
-      const isProductionHost = window.location.hostname === 'neoflowoff.agency' || window.location.hostname === 'www.neoflowoff.agency';
-
-      if (isProductionHost) {
-        const gtagScript = document.createElement('script');
-        gtagScript.async = true;
-        gtagScript.src = '/n4py/gtag/js?id=G-EQRKXQD7FW';
-        document.head.appendChild(gtagScript);
-
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function(){ window.dataLayer.push(arguments); };
-        window.gtag('js', new Date());
-
-        window.gtag('config', 'G-EQRKXQD7FW');
-      }
-    </script>
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)}></script>
-    {tiktokPixelScript && <script is:inline set:html={tiktokPixelScript}></script>}
+    <script is:inline set:html={ga4Script}></script>
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(jsonLd)}
+    ></script>
+    {tiktokPixelScript && (
+      <script is:inline set:html={tiktokPixelScript}></script>
+    )}
     {metaPixelScript && <script is:inline set:html={metaPixelScript}></script>}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Figtree:ital,wght@0,300..900;1,300..900&family=Outfit:wght@500;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Figtree:ital,wght@0,300..900;1,300..900&family=Outfit:wght@500;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
     <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Figtree:ital,wght@0,300..900;1,300..900&family=Outfit:wght@500;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap">
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Figtree:ital,wght@0,300..900;1,300..900&family=Outfit:wght@500;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap"
+      />
     </noscript>
   </head>
   <body class="neo-site-shell">
-    <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
+    <a class="skip-link" href="#conteudo-principal">
+      Ir para o conteúdo
+    </a>
     <div class="mesh" aria-hidden="true"></div>
     <div id="conteudo-principal" class="site-shell">
       <slot />
@@ -260,52 +464,71 @@ const jsonLd = {
     <script>
       const iconPaths: Record<string, string> = {
         activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>',
-        'bar-chart-3': '<path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path>',
+        'bar-chart-3':
+          '<path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path>',
         bot: '<path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path>',
         box: '<path d="m21 8-9-5-9 5 9 5 9-5Z"></path><path d="M3 8v8l9 5 9-5V8"></path><path d="M12 13v8"></path>',
-        'check-circle': '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="m9 11 3 3L22 4"></path>',
+        'check-circle':
+          '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="m9 11 3 3L22 4"></path>',
         'chevron-left': '<path d="m15 18-6-6 6-6"></path>',
         'chevron-right': '<path d="m9 18 6-6-6-6"></path>',
-        contact: '<path d="M16 2v4"></path><path d="M8 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><circle cx="12" cy="11" r="3"></circle><path d="M17 19a5 5 0 0 0-10 0"></path>',
+        contact:
+          '<path d="M16 2v4"></path><path d="M8 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><circle cx="12" cy="11" r="3"></circle><path d="M17 19a5 5 0 0 0-10 0"></path>',
         cpu: '<rect width="16" height="16" x="4" y="4" rx="2"></rect><rect width="6" height="6" x="9" y="9" rx="1"></rect><path d="M15 2v2"></path><path d="M15 20v2"></path><path d="M9 2v2"></path><path d="M9 20v2"></path><path d="M2 15h2"></path><path d="M2 9h2"></path><path d="M20 15h2"></path><path d="M20 9h2"></path>',
-        'credit-card': '<rect width="20" height="14" x="2" y="5" rx="2"></rect><path d="M2 10h20"></path>',
-        'git-branch': '<line x1="6" x2="6" y1="3" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path>',
+        'credit-card':
+          '<rect width="20" height="14" x="2" y="5" rx="2"></rect><path d="M2 10h20"></path>',
+        'git-branch':
+          '<line x1="6" x2="6" y1="3" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path>',
         grid: '<rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect>',
         home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path><path d="M9 22V12h6v10"></path>',
-        layers: '<path d="m12 2 10 5-10 5L2 7l10-5Z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path>',
-        layout: '<rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path>',
+        layers:
+          '<path d="m12 2 10 5-10 5L2 7l10-5Z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path>',
+        layout:
+          '<rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path>',
         menu: '<path d="M4 12h16"></path><path d="M4 6h16"></path><path d="M4 18h16"></path>',
         'message-circle': '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>',
-        'message-square': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"></path>',
-        search: '<circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>',
-        'share-2': '<circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.59 13.51 6.83 3.98"></path><path d="m15.41 6.51-6.82 3.98"></path>',
-        shield: '<path d="M20 13c0 5-3.5 7.5-7.7 8.9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"></path>',
-        'shield-alert': '<path d="M20 13c0 5-3.5 7.5-7.7 8.9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path>',
-        'shield-check': '<path d="M20 13c0 5-3.5 7.5-7.7 8.9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"></path><path d="m9 12 2 2 4-4"></path>',
-        sparkles: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"></path>',
+        'message-square':
+          '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"></path>',
+        search:
+          '<circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>',
+        'share-2':
+          '<circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.59 13.51 6.83 3.98"></path><path d="m15.41 6.51-6.82 3.98"></path>',
+        shield:
+          '<path d="M20 13c0 5-3.5 7.5-7.7 8.9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"></path>',
+        'shield-alert':
+          '<path d="M20 13c0 5-3.5 7.5-7.7 8.9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path>',
+        'shield-check':
+          '<path d="M20 13c0 5-3.5 7.5-7.7 8.9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"></path><path d="m9 12 2 2 4-4"></path>',
+        sparkles:
+          '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"></path>',
         terminal: '<path d="m4 17 6-6-6-6"></path><path d="M12 19h8"></path>',
-        'trash-2': '<path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path>',
+        'trash-2':
+          '<path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path>',
         x: '<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>',
         zap: '<path d="M4 14a1 1 0 0 1-.8-1.6l9-10A1 1 0 0 1 14 3v7h6a1 1 0 0 1 .8 1.6l-9 10A1 1 0 0 1 10 21v-7Z"></path>',
       };
 
       const createIcons = () => {
-        document.querySelectorAll<HTMLElement>('[data-lucide]').forEach((icon) => {
-          const name = icon.dataset.lucide || '';
-          const path = iconPaths[name];
-          if (!path) return;
-          icon.setAttribute('aria-hidden', 'true');
-          icon.innerHTML = `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
-        });
+        document
+          .querySelectorAll<HTMLElement>('[data-lucide]')
+          .forEach((icon) => {
+            const name = icon.dataset.lucide || '';
+            const path = iconPaths[name];
+            if (!path) return;
+            icon.setAttribute('aria-hidden', 'true');
+            icon.innerHTML = `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+          });
       };
 
-      (window as Window & { lucide?: { createIcons: () => void } }).lucide = { createIcons };
+      (window as Window & { lucide?: { createIcons: () => void } }).lucide = {
+        createIcons,
+      };
       createIcons();
 
       // Haptic feedback utility
       // Simple vibration helper – works only on devices that support the Vibration API (Android).
       const hapticVibrate = (pattern = 10) => {
-        if (typeof navigator !== "undefined" && "vibrate" in navigator) {
+        if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
           try {
             return navigator.vibrate(pattern);
           } catch {
@@ -317,27 +540,41 @@ const jsonLd = {
       // Expose a convenient click helper on the window object.
       (window as any).haptic = { click: () => hapticVibrate(10) };
       // Global listener: any element with a `data-haptic` attribute triggers a short vibration on click.
-      document.addEventListener("click", (e) => {
+      document.addEventListener('click', (e) => {
         const el = e.target;
         if (el instanceof HTMLElement && el.dataset.haptic !== undefined) {
           hapticVibrate(10);
         }
       });
 
-
       // Register PWA Service Worker only on the production domain.
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          const isProductionHost = window.location.hostname === 'neoflowoff.agency' || window.location.hostname === 'www.neoflowoff.agency';
+          const isProductionHost =
+            window.location.hostname === 'neoflowoff.agency' ||
+            window.location.hostname === 'www.neoflowoff.agency';
 
           if (isProductionHost) {
             navigator.serviceWorker.register('/sw.js').catch(() => {});
             return;
           }
 
-          navigator.serviceWorker.getRegistrations()
-            .then((registrations) => Promise.all(registrations.map((registration) => registration.unregister())))
-            .then(() => ('caches' in window ? caches.keys().then((keys) => Promise.all(keys.map((key) => caches.delete(key)))) : undefined))
+          navigator.serviceWorker
+            .getRegistrations()
+            .then((registrations) =>
+              Promise.all(
+                registrations.map((registration) => registration.unregister())
+              )
+            )
+            .then(() =>
+              'caches' in window
+                ? caches
+                    .keys()
+                    .then((keys) =>
+                      Promise.all(keys.map((key) => caches.delete(key)))
+                    )
+                : undefined
+            )
             .catch(() => {});
         });
       }
