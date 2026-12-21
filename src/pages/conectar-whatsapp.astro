@@ -1,7 +1,7 @@
 ---
-import Base from '../layouts/Base.astro';
-import configData from '../data/config.json';
 import brandLogo from '../assets/logos/neoflowoff-logo26-2.webp';
+import configData from '../data/config.json';
+import Base from '../layouts/Base.astro';
 import '../styles/spinner.css';
 
 const metaConfig = configData.integrations.meta;
@@ -10,9 +10,18 @@ const metaLoginConfigurationId = metaConfig.login_configuration_id;
 const graphApiVersion = metaConfig.graph_api_version;
 ---
 
-<Base title="Conectar WhatsApp Business | neøflow.agency Meta Tech Provider" description="Conexão oficial da neøflow.agency via Meta Cloud API para WhatsApp Business, Embedded Signup e infraestrutura comercial com IA.">
+<Base
+  title="Conectar WhatsApp Business | neøflow.agency Meta Tech Provider"
+  description="Conexão oficial da neøflow.agency via Meta Cloud API para WhatsApp Business, Embedded Signup e infraestrutura comercial com IA."
+>
   <Fragment slot="head">
-    <link rel="preload" as="image" href={brandLogo.src} fetchpriority="high" type="image/webp" />
+    <link
+      rel="preload"
+      as="image"
+      href={brandLogo.src}
+      fetchpriority="high"
+      type="image/webp"
+    />
   </Fragment>
   <div class="wa-page-wrapper">
     <div class="wa-page-container">
@@ -31,7 +40,6 @@ const graphApiVersion = metaConfig.graph_api_version;
 
       <!-- CARD MINIMALISTA E MODERNO -->
       <main class="wa-card">
-
         <!-- LOGO META TECH PROVIDER & APP ENGINE:ONE -->
         <div class="meta-brand-header">
           <img
@@ -52,16 +60,16 @@ const graphApiVersion = metaConfig.graph_api_version;
 
         <!-- TÍTULO & SUBTÍTULO -->
         <h1 class="wa-card-title">
-        <img
-          src={brandLogo.src}
-          width={brandLogo.width}
-          height={brandLogo.height}
-          alt="Logotipo neøflow.agency - WhatsApp Business API e automação comercial"
-          class="card-brand-logo-img"
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
-        />
+          <img
+            src={brandLogo.src}
+            width={brandLogo.width}
+            height={brandLogo.height}
+            alt="Logotipo neøflow.agency - WhatsApp Business API e automação comercial"
+            class="card-brand-logo-img"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+          />
         </h1>
         <!-- BLOCO 1: ACCESS GATE (BLOQUEIO POR PADRÃO) -->
         <div id="access-gate-block" class="access-gate-card">
@@ -71,7 +79,9 @@ const graphApiVersion = metaConfig.graph_api_version;
           </div>
 
           <p class="gate-lead">
-            A conexão de canais oficiais do WhatsApp Business via <strong>NEØFLW ENGINE:one</strong> é restrita a clientes com licença ativa ou ativação autorizada no NEØ Growth System.
+            A conexão de canais oficiais do WhatsApp Business via{' '}
+            <strong>NEØFLW ENGINE:one</strong> é restrita a clientes com licença
+            ativa ou ativação autorizada no NEØ Growth System.
           </p>
 
           <div class="gate-action-primary">
@@ -82,7 +92,21 @@ const graphApiVersion = metaConfig.graph_api_version;
               rel="noopener noreferrer"
               class="gate-flowpay-btn"
             >
-              <svg class="gate-btn-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"></rect><path d="M2 10h20"></path></svg>
+              <svg
+                class="gate-btn-icon"
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="20" height="14" x="2" y="5" rx="2"></rect>
+                <path d="M2 10h20"></path>
+              </svg>
               <span>Adquirir Chave via PIX (FlowPay)</span>
             </a>
             <a
@@ -92,7 +116,20 @@ const graphApiVersion = metaConfig.graph_api_version;
               rel="noopener noreferrer"
               class="gate-whatsapp-btn"
             >
-              <svg class="gate-btn-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
+              <svg
+                class="gate-btn-icon"
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+              </svg>
               <span>Solicitar Ativação com Especialista</span>
             </a>
           </div>
@@ -101,7 +138,7 @@ const graphApiVersion = metaConfig.graph_api_version;
             <span>Já possui chave de ativação?</span>
           </div>
 
-          <form id="gate-key-form" class="gate-form" onsubmit="return false;">
+          <form id="gate-key-form" class="gate-form">
             <div class="gate-input-group">
               <input
                 type="text"
@@ -111,7 +148,11 @@ const graphApiVersion = metaConfig.graph_api_version;
                 autocomplete="off"
                 required
               />
-              <button type="submit" id="btn-unlock-gate" class="gate-btn-unlock">
+              <button
+                type="submit"
+                id="btn-unlock-gate"
+                class="gate-btn-unlock"
+              >
                 Desbloquear
               </button>
             </div>
@@ -123,17 +164,29 @@ const graphApiVersion = metaConfig.graph_api_version;
         <div id="connector-active-block" class="connector-active-block" hidden>
           <div class="auth-unlocked-banner">
             <span class="unlocked-dot"></span>
-            <span class="unlocked-text">LICENÇA AUTORIZADA · CONECTOR LIBERADO</span>
-            <button type="button" id="btn-lock-session" class="btn-lock-session" title="Encerrar Sessão">Bloquear</button>
+            <span class="unlocked-text">
+              LICENÇA AUTORIZADA · CONECTOR LIBERADO
+            </span>
+            <button
+              type="button"
+              id="btn-lock-session"
+              class="btn-lock-session"
+              title="Encerrar Sessão"
+            >
+              Bloquear
+            </button>
           </div>
 
           <p class="wa-card-desc">
-            Autorize os canais comerciais da sua empresa para integração com o <strong>NEØ Growth System</strong>.
+            Autorize os canais comerciais da sua empresa para integração com o{' '}
+            <strong>NEØ Growth System</strong>.
           </p>
 
           <!-- INPUT DE NOME DE EXIBIÇÃO -->
           <div class="input-wrapper">
-            <label for="display-name-input" class="input-label">Nome de Exibição do WhatsApp (Display Name)</label>
+            <label for="display-name-input" class="input-label">
+              Nome de Exibição do WhatsApp (Display Name)
+            </label>
             <input
               type="text"
               id="display-name-input"
@@ -157,11 +210,22 @@ const graphApiVersion = metaConfig.graph_api_version;
               data-graph-api-version={graphApiVersion}
               aria-label="Continuar com a Meta"
             >
-              <svg class="meta-btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              <svg
+                class="meta-btn-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
               <span class="btn-text">Continuar com a Meta</span>
-              <span class="btn-spinner-host" data-spinner-host aria-hidden="true"></span>
+              <span
+                class="btn-spinner-host"
+                data-spinner-host
+                aria-hidden="true"
+              ></span>
             </button>
           </div>
 
@@ -197,7 +261,7 @@ const graphApiVersion = metaConfig.graph_api_version;
             </div>
             <div class="ssr-spec-item">
               <span class="ssr-spec-label">App ID</span>
-              <span class="ssr-spec-value">1500002841696407</span>
+              <span class="ssr-spec-value">{metaAppId}</span>
             </div>
             <div class="ssr-spec-item">
               <span class="ssr-spec-label">Tecnologia</span>
@@ -209,16 +273,24 @@ const graphApiVersion = metaConfig.graph_api_version;
             </div>
             <div class="ssr-spec-item">
               <span class="ssr-spec-label">Versão da API</span>
-              <span class="ssr-spec-value">Graph API v25.0</span>
+              <span class="ssr-spec-value">Graph API {graphApiVersion}</span>
             </div>
           </div>
 
           <div class="ssr-explanation">
             <p>
-              Empresas clientes conectam seus próprios ativos Meta de forma direta. O fluxo utiliza a tecnologia oficial <strong>Embedded Signup</strong>, garantindo que códigos de autenticação e tokens de acesso sejam processados exclusivamente no ambiente seguro do backend, sem nunca expor credenciais sensíveis no navegador.
+              Empresas clientes conectam seus próprios ativos Meta de forma
+              direta. O fluxo utiliza a tecnologia oficial{' '}
+              <strong>Embedded Signup</strong>, garantindo que códigos de
+              autenticação e tokens de acesso sejam processados exclusivamente
+              no ambiente seguro do backend, sem nunca expor credenciais
+              sensíveis no navegador.
             </p>
             <p>
-              As permissões concedidas são utilizadas estritamente para a configuração inicial, gestão técnica e envio autorizado de mensagens transacionais e comerciais através da <strong>WhatsApp Business Platform</strong>.
+              As permissões concedidas são utilizadas estritamente para a
+              configuração inicial, gestão técnica e envio autorizado de
+              mensagens transacionais e comerciais através da{' '}
+              <strong>WhatsApp Business Platform</strong>.
             </p>
           </div>
         </section>
@@ -227,17 +299,29 @@ const graphApiVersion = metaConfig.graph_api_version;
         <footer class="app-info-footer">
           <span>NEØFLW ENGINE:one</span>
           <span>·</span>
-          <span><code>{metaAppId}</code></span>
+          <span>
+            <code>{metaAppId}</code>
+          </span>
         </footer>
       </main>
 
       <!-- FOOTER DE CONFORMIDADE -->
       <nav class="compliance-footer" aria-label="Links de conformidade">
-        <a href="/privacy" class="compliance-link">Política de Privacidade</a>
-        <span class="compliance-sep" aria-hidden="true">•</span>
-        <a href="/terms" class="compliance-link">Termos de Serviço</a>
-        <span class="compliance-sep" aria-hidden="true">•</span>
-        <a href="/excluir-dados" class="compliance-link">Exclusão de Dados</a>
+        <a href="/privacy" class="compliance-link">
+          Política de Privacidade
+        </a>
+        <span class="compliance-sep" aria-hidden="true">
+          •
+        </span>
+        <a href="/terms" class="compliance-link">
+          Termos de Serviço
+        </a>
+        <span class="compliance-sep" aria-hidden="true">
+          •
+        </span>
+        <a href="/excluir-dados" class="compliance-link">
+          Exclusão de Dados
+        </a>
       </nav>
     </div>
   </div>
@@ -262,8 +346,16 @@ const graphApiVersion = metaConfig.graph_api_version;
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(ellipse 70% 55% at 50% -10%, rgba(24, 119, 242, 0.14) 0%, transparent 65%),
-        radial-gradient(ellipse 50% 40% at 80% 90%, rgba(143, 254, 9, 0.06) 0%, transparent 60%);
+        radial-gradient(
+          ellipse 70% 55% at 50% -10%,
+          rgba(24, 119, 242, 0.14) 0%,
+          transparent 65%
+        ),
+        radial-gradient(
+          ellipse 50% 40% at 80% 90%,
+          rgba(143, 254, 9, 0.06) 0%,
+          transparent 60%
+        );
       pointer-events: none;
       z-index: -1;
     }
@@ -345,7 +437,11 @@ const graphApiVersion = metaConfig.graph_api_version;
     .wa-card {
       position: relative;
       /* borda gradiente via pseudo-element */
-      background: linear-gradient(165deg, rgba(26, 26, 34, 0.97) 0%, rgba(10, 10, 14, 0.99) 100%);
+      background: linear-gradient(
+        165deg,
+        rgba(26, 26, 34, 0.97) 0%,
+        rgba(10, 10, 14, 0.99) 100%
+      );
       border-radius: 12px;
       padding: 2.6rem 2.2rem 2rem;
       text-align: center;
@@ -384,7 +480,11 @@ const graphApiVersion = metaConfig.graph_api_version;
       transform: translateX(-50%);
       width: 320px;
       height: 320px;
-      background: radial-gradient(circle, rgba(24, 119, 242, 0.18) 0%, transparent 68%);
+      background: radial-gradient(
+        circle,
+        rgba(24, 119, 242, 0.18) 0%,
+        transparent 68%
+      );
       pointer-events: none;
       filter: blur(20px);
     }
@@ -429,8 +529,8 @@ const graphApiVersion = metaConfig.graph_api_version;
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #1877F2;
-      box-shadow: 0 0 8px #1877F2;
+      background: #1877f2;
+      box-shadow: 0 0 8px #1877f2;
       animation: blink 2s infinite ease-in-out;
     }
 
@@ -452,8 +552,7 @@ const graphApiVersion = metaConfig.graph_api_version;
       width: 100%;
       height: auto;
       object-fit: contain;
-      filter:
-        drop-shadow(0 0 18px rgba(143, 254, 9, 0.24))
+      filter: drop-shadow(0 0 18px rgba(143, 254, 9, 0.24))
         drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
       margin: 0.2rem auto 0.5rem;
       display: block;
@@ -501,7 +600,9 @@ const graphApiVersion = metaConfig.graph_api_version;
       color: #ffffff;
       font-size: 16px; /* >= 16px prevents iOS Safari auto-zoom on focus */
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
       -webkit-appearance: none;
       appearance: none;
     }
@@ -528,7 +629,12 @@ const graphApiVersion = metaConfig.graph_api_version;
 
     .btn-meta-blue {
       width: 100%;
-      background: linear-gradient(180deg, #2385ff 0%, #1877F2 55%, #1464d8 100%);
+      background: linear-gradient(
+        180deg,
+        #2385ff 0%,
+        #1877f2 55%,
+        #1464d8 100%
+      );
       color: #ffffff;
       border: none;
       min-height: 48px;
@@ -547,7 +653,10 @@ const graphApiVersion = metaConfig.graph_api_version;
         0 -1px 0 rgba(0, 0, 0, 0.25) inset,
         0 8px 24px rgba(24, 119, 242, 0.42),
         0 2px 6px rgba(24, 119, 242, 0.28);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
       position: relative;
       overflow: hidden;
       touch-action: manipulation;
@@ -681,7 +790,9 @@ const graphApiVersion = metaConfig.graph_api_version;
       border: 1px solid rgba(255, 255, 255, 0.055);
       border-radius: 14px;
       padding: 0.8rem 0.85rem;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
     }
 
     .trust-card:hover {
@@ -750,13 +861,26 @@ const graphApiVersion = metaConfig.graph_api_version;
     }
 
     @keyframes blink {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.3; transform: scale(0.82); }
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.3;
+        transform: scale(0.82);
+      }
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-5px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* ─── FOOTER DE CONFORMIDADE ─── */
@@ -937,7 +1061,10 @@ const graphApiVersion = metaConfig.graph_api_version;
       box-shadow:
         0 1px 0 rgba(255, 255, 255, 0.18) inset,
         0 2px 8px rgba(224, 255, 0, 0.18);
-      transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+      transition:
+        transform 0.18s ease,
+        filter 0.18s ease,
+        box-shadow 0.18s ease;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
@@ -971,7 +1098,11 @@ const graphApiVersion = metaConfig.graph_api_version;
       text-decoration: none;
       letter-spacing: 0.01em;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+      transition:
+        transform 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        background 0.18s ease;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
@@ -1079,6 +1210,11 @@ const graphApiVersion = metaConfig.graph_api_version;
       filter: brightness(1.08);
     }
 
+    .gate-btn-unlock:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
     /* ─── UNLOCKED BANNER ─── */
     .auth-unlocked-banner {
       display: flex;
@@ -1130,14 +1266,16 @@ const graphApiVersion = metaConfig.graph_api_version;
   </style>
 
   <script is:inline>
-    // Access Gate Controller — server-side validated
     var _gateAttempts = 0;
     var _gateLockedUntil = 0;
     var _validatingKey = false;
 
     function sanitizeKey(raw) {
       if (!raw || typeof raw !== 'string') return '';
-      return raw.replace(/[<>"'&\x00-\x1f]/g, '').trim().slice(0, 128);
+      return raw
+        .replace(/[<>"'&\x00-\x1f]/g, '')
+        .trim()
+        .slice(0, 128);
     }
 
     /** Quick client-side pre-filter (not authoritative) */
@@ -1145,7 +1283,9 @@ const graphApiVersion = metaConfig.graph_api_version;
       if (!key) return false;
       var clean = sanitizeKey(key);
       if (!/^[a-zA-Z0-9_]+$/.test(clean)) return false;
-      return clean.startsWith('flw_') && clean.length >= 10 && clean.length <= 128;
+      return (
+        clean.startsWith('flw_') && clean.length >= 10 && clean.length <= 128
+      );
     }
 
     /** Authoritative server-side validation */
@@ -1153,16 +1293,23 @@ const graphApiVersion = metaConfig.graph_api_version;
       return fetch('/api/validate-key', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key: key })
+        body: JSON.stringify({ key: key }),
       })
-      .then(function(res) { return res.json(); })
-      .then(function(data) { return data && data.valid === true; })
-      .catch(function() { return false; }); // fail closed on network error
+        .then(function (res) {
+          return res.json();
+        })
+        .then(function (data) {
+          return data && data.valid === true;
+        })
+        .catch(function () {
+          return false;
+        }); // fail closed on network error
     }
 
     function checkGateAccess() {
       var urlParams = new URLSearchParams(window.location.search);
-      var rawKey = urlParams.get('auth') || urlParams.get('token') || urlParams.get('key');
+      var rawKey =
+        urlParams.get('auth') || urlParams.get('token') || urlParams.get('key');
       var queryKey = sanitizeKey(rawKey);
       var storedKey = sanitizeKey(sessionStorage.getItem('neo_waba_auth'));
       var activeKey = queryKey || storedKey;
@@ -1178,7 +1325,7 @@ const graphApiVersion = metaConfig.graph_api_version;
       }
 
       // Validate stored/URL key server-side
-      validateKeyOnServer(activeKey).then(function(valid) {
+      validateKeyOnServer(activeKey).then(function (valid) {
         if (valid) {
           unlockGateUI(activeKey);
         } else {
@@ -1193,6 +1340,8 @@ const graphApiVersion = metaConfig.graph_api_version;
       sessionStorage.setItem('neo_waba_auth', key);
       var gateEl = document.getElementById('access-gate-block');
       var connectorEl = document.getElementById('connector-active-block');
+      var input = document.getElementById('gate-access-key-input');
+      if (input) input.value = '';
       if (gateEl) gateEl.hidden = true;
       if (connectorEl) connectorEl.hidden = false;
     }
@@ -1212,7 +1361,7 @@ const graphApiVersion = metaConfig.graph_api_version;
       btn.textContent = isLoading ? 'Validando...' : 'Desbloquear';
     }
 
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
       checkGateAccess();
 
       var form = document.getElementById('gate-key-form');
@@ -1223,30 +1372,33 @@ const graphApiVersion = metaConfig.graph_api_version;
 
       // Bind Meta signup button
       if (metaBtn && typeof window.launchWhatsAppSignup === 'function') {
-        metaBtn.addEventListener('click', function() {
+        metaBtn.addEventListener('click', function () {
           window.launchWhatsAppSignup();
         });
       } else if (metaBtn) {
-        var _metaBindInterval = setInterval(function() {
+        var _metaBindInterval = setInterval(function () {
           if (typeof window.launchWhatsAppSignup === 'function') {
-            metaBtn.addEventListener('click', function() {
+            metaBtn.addEventListener('click', function () {
               window.launchWhatsAppSignup();
             });
             clearInterval(_metaBindInterval);
           }
         }, 200);
-        setTimeout(function() { clearInterval(_metaBindInterval); }, 10000);
+        setTimeout(function () {
+          clearInterval(_metaBindInterval);
+        }, 10000);
       }
 
       if (form && input) {
-        form.addEventListener('submit', function(e) {
+        form.addEventListener('submit', function (e) {
           e.preventDefault();
 
           // Rate limiting
           if (Date.now() < _gateLockedUntil) {
             if (errorEl) {
               var remaining = Math.ceil((_gateLockedUntil - Date.now()) / 1000);
-              errorEl.textContent = 'Muitas tentativas. Aguarde ' + remaining + 's.';
+              errorEl.textContent =
+                'Muitas tentativas. Aguarde ' + remaining + 's.';
               errorEl.hidden = false;
             }
             return;
@@ -1264,7 +1416,8 @@ const graphApiVersion = metaConfig.graph_api_version;
               _gateAttempts = 0;
             }
             if (errorEl) {
-              errorEl.textContent = 'Formato inválido. Utilize sua chave oficial (ex: flw_...).';
+              errorEl.textContent =
+                'Formato inválido. Utilize sua chave oficial (ex: flw_...).';
               errorEl.hidden = false;
             }
             return;
@@ -1275,7 +1428,7 @@ const graphApiVersion = metaConfig.graph_api_version;
           setUnlockLoading(true);
           if (errorEl) errorEl.hidden = true;
 
-          validateKeyOnServer(val).then(function(valid) {
+          validateKeyOnServer(val).then(function (valid) {
             _validatingKey = false;
             setUnlockLoading(false);
 
@@ -1289,7 +1442,8 @@ const graphApiVersion = metaConfig.graph_api_version;
                 _gateAttempts = 0;
               }
               if (errorEl) {
-                errorEl.textContent = 'Chave não reconhecida. Verifique ou solicite uma nova chave de ativação.';
+                errorEl.textContent =
+                  'Chave não reconhecida. Verifique ou solicite uma nova chave de ativação.';
                 errorEl.hidden = false;
               }
             }
@@ -1298,12 +1452,17 @@ const graphApiVersion = metaConfig.graph_api_version;
       }
 
       if (lockBtn) {
-        lockBtn.addEventListener('click', function() {
+        lockBtn.addEventListener('click', function () {
           lockGateUI();
         });
       }
     });
   </script>
   <script src="../scripts/meta-signup.ts"></script>
-  <script defer crossorigin="anonymous" src="https://connect.facebook.net/pt_BR/sdk.js"></script>
+  <script
+    is:inline
+    defer
+    crossorigin="anonymous"
+    src="https://connect.facebook.net/pt_BR/sdk.js"
+  ></script>
 </Base>
