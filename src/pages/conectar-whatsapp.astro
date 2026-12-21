@@ -1289,18 +1289,21 @@ const graphApiVersion = metaConfig.graph_api_version;
     }
 
     /** Authoritative server-side validation */
-    async function validateKeyOnServer(key) {
-      try {
-        var res = await fetch('/api/validate-key', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ key: key }),
-        });
-        var data = await res.json();
-        return Boolean(data && data.valid === true);
-      } catch {
-        return false; // fail closed on network error
-      }
+    function validateKeyOnServer(key) {
+      return fetch('/api/validate-key', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: key }),
+      })
+        .then(function (res) {
+          return res.json();
+        })
+        .then(function (data) {
+          return data && data.valid === true;
+        })
+        .catch(function () {
+          return false;
+        }); // fail closed on network error
     }
 
     function checkGateAccess() {
