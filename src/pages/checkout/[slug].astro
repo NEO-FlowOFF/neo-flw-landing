@@ -139,42 +139,59 @@ const whatsappNumber = servico.whatsapp_number || '5562982744565';
     id: servico.id,
     price: servico.price.value
   }}>
-    // 1. ViewContent (Meta & TikTok)
-    if (typeof ttq !== 'undefined') {
-      ttq.track('ViewContent', {
-        content_id: id,
-        content_type: 'product',
-        content_name: title,
-        quantity: 1,
-        price: price,
-        value: price,
-        currency: 'BRL',
-        contents: [{
-          content_id: id,
-          content_name: title,
-          content_type: 'product',
-          quantity: 1,
-          price: price
-        }]
-      });
-    }
-    if (typeof fbq !== 'undefined') {
-      fbq('track', 'ViewContent', {
-        content_name: title,
-        content_ids: [id],
-        content_type: 'product',
-        value: price,
-        currency: 'BRL'
-      });
-    }
+    const makeEventId = (prefix) =>
+      typeof window.__neoEventId === 'function'
+        ? window.__neoEventId(prefix)
+        : `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
 
-    // 2. Click tracking for CTA buttons
+    // 1. ViewContent (Meta & TikTok) — disparado somente quando consentimento estiver ativo
+    let viewContentSent = false;
+    function fireViewContent() {
+      if (viewContentSent) return;
+      if (typeof ttq === 'undefined' && typeof fbq === 'undefined') return;
+      viewContentSent = true;
+      const eventId = makeEventId('vc');
+      if (typeof ttq !== 'undefined') {
+        ttq.track('ViewContent', {
+          content_id: id,
+          content_type: 'product',
+          content_name: title,
+          quantity: 1,
+          price: price,
+          value: price,
+          currency: 'BRL',
+          event_id: eventId,
+          contents: [{
+            content_id: id,
+            content_name: title,
+            content_type: 'product',
+            quantity: 1,
+            price: price
+          }]
+        });
+      }
+      if (typeof fbq !== 'undefined') {
+        fbq('track', 'ViewContent', {
+          content_name: title,
+          content_ids: [id],
+          content_type: 'product',
+          value: price,
+          currency: 'BRL'
+        }, { eventID: eventId });
+      }
+    }
+    fireViewContent();
+    window.addEventListener('neo:measurement-ready', fireViewContent);
+
+    // 2. Click tracking for CTA buttons (com eventID compartilhado para deduplicação Pixel/CAPI)
     document.addEventListener('DOMContentLoaded', () => {
       const checkoutBtn = document.getElementById('btn-checkout-pay');
       const whatsappBtn = document.getElementById('btn-checkout-consult');
 
       if (checkoutBtn) {
         checkoutBtn.addEventListener('click', () => {
+          const atcEventId = makeEventId('atc');
+          const icEventId = makeEventId('ic');
           if (typeof ttq !== 'undefined') {
             ttq.track('AddToCart', {
               content_id: id,
@@ -184,6 +201,7 @@ const whatsappNumber = servico.whatsapp_number || '5562982744565';
               price: price,
               value: price,
               currency: 'BRL',
+              event_id: atcEventId,
               contents: [{
                 content_id: id,
                 content_name: title,
@@ -200,6 +218,7 @@ const whatsappNumber = servico.whatsapp_number || '5562982744565';
               price: price,
               value: price,
               currency: 'BRL',
+              event_id: icEventId,
               contents: [{
                 content_id: id,
                 content_name: title,
@@ -216,25 +235,27 @@ const whatsappNumber = servico.whatsapp_number || '5562982744565';
               content_type: 'product',
               value: price,
               currency: 'BRL'
-            });
+            }, { eventID: atcEventId });
             fbq('track', 'InitiateCheckout', {
               content_name: title,
               content_ids: [id],
               content_type: 'product',
               value: price,
               currency: 'BRL'
-            });
+            }, { eventID: icEventId });
           }
         });
       }
 
       if (whatsappBtn) {
         whatsappBtn.addEventListener('click', () => {
+          const leadEventId = makeEventId('lead');
           if (typeof ttq !== 'undefined') {
             ttq.track('Contact', {
               content_id: id,
               content_type: 'product',
-              content_name: title
+              content_name: title,
+              event_id: leadEventId
             });
           }
           if (typeof fbq !== 'undefined') {
@@ -244,37 +265,12 @@ const whatsappNumber = servico.whatsapp_number || '5562982744565';
               content_type: 'product',
               value: price,
               currency: 'BRL'
-            });
+            }, { eventID: leadEventId });
           }
         });
       }
 
-      // 3. Purchase / CompletePayment se o cliente retornar do checkout com confirmação de pagamento
-      const urlParams = new URLSearchParams(window.location.search);
-      const isPaid = urlParams.get('status') === 'success' || urlParams.get('status') === 'completed' || urlParams.get('paid') === 'true';
-
-      if (isPaid) {
-        if (typeof ttq !== 'undefined') {
-          ttq.track('CompletePayment', {
-            content_id: id,
-            content_type: 'product',
-            content_name: title,
-            quantity: 1,
-            price: price,
-            value: price,
-            currency: 'BRL'
-          });
-        }
-        if (typeof fbq !== 'undefined') {
-          fbq('track', 'Purchase', {
-            content_name: title,
-            content_ids: [id],
-            content_type: 'product',
-            value: price,
-            currency: 'BRL'
-          });
-        }
-      }
+      // 3. Purchase / CompletePayment é emitido exclusivamente server-side após confirmação financeira (FLOWPAY:PAYMENT_RECEIVED).
     });
   </script>
 </Base>

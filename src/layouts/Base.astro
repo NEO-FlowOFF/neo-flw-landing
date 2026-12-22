@@ -73,7 +73,7 @@ t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', ${JSON.stringify(metaPixelId)});
-fbq('track', 'PageView');
+fbq('track', 'PageView', {}, { eventID: window.__neoEventId('pv') });
 `
   : '';
 const appleStartupImageTuples: Array<
@@ -427,16 +427,42 @@ const jsonLd = {
     ))}
     <slot name="head" />
 
-    <script is:inline set:html={ga4Script}></script>
     <script
       type="application/ld+json"
       is:inline
       set:html={JSON.stringify(jsonLd)}
     ></script>
-    {tiktokPixelScript && (
-      <script is:inline set:html={tiktokPixelScript}></script>
-    )}
-    {metaPixelScript && <script is:inline set:html={metaPixelScript}></script>}
+    <script
+      is:inline
+      define:vars={{ ga4Script, tiktokPixelScript, metaPixelScript }}
+    >
+      window.__neoEventId = function (prefix) {
+        var id =
+          typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+            ? crypto.randomUUID()
+            : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+        return (prefix ? prefix + '_' : '') + id;
+      };
+      window.__neoConsentKey = 'neo_consent_v1';
+      window.__neoLoadMeasurement = function () {
+        if (window.__neoMeasurementLoaded) return;
+        window.__neoMeasurementLoaded = true;
+        try {
+          if (ga4Script) (0, eval)(ga4Script);
+          if (tiktokPixelScript) (0, eval)(tiktokPixelScript);
+          if (metaPixelScript) (0, eval)(metaPixelScript);
+        } catch (err) {
+          console.warn('[consent] measurement init error', err);
+        }
+        window.dispatchEvent(new Event('neo:measurement-ready'));
+      };
+      try {
+        var savedConsent = JSON.parse(localStorage.getItem(window.__neoConsentKey) || 'null');
+        if (savedConsent && savedConsent.status === 'granted') {
+          window.__neoLoadMeasurement();
+        }
+      } catch {}
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -461,6 +487,52 @@ const jsonLd = {
     <div id="conteudo-principal" class="site-shell">
       <slot />
     </div>
+    <aside
+      id="consent-banner"
+      hidden
+      style="position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;max-width:680px;margin:auto;padding:16px;border:1px solid #3b3b3b;border-radius:12px;background:#171717;color:#f5f5f5;font:14px/1.45 system-ui;box-shadow:0 12px 36px #000a;"
+    >
+      <p style="margin:0 0 12px;">
+        Usamos analytics e pixels de marketing para medir campanhas. Você pode recusar sem perder acesso ao site. Consulte a{' '}
+        <a href="/privacy" style="color:#e0ff00;">Política de Privacidade</a>.
+      </p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button id="consent-deny" type="button">Recusar</button>
+        <button id="consent-accept" type="button">Aceitar</button>
+      </div>
+    </aside>
+    <script is:inline>
+      (function () {
+        var banner = document.getElementById('consent-banner');
+        if (!banner) return;
+        var consentKey = window.__neoConsentKey || 'neo_consent_v1';
+        function saveConsent(status) {
+          try {
+            localStorage.setItem(
+              consentKey,
+              JSON.stringify({
+                status: status,
+                source: 'consent_banner',
+                at: new Date().toISOString(),
+              })
+            );
+          } catch {}
+          banner.hidden = true;
+          if (status === 'granted' && typeof window.__neoLoadMeasurement === 'function') {
+            window.__neoLoadMeasurement();
+          }
+        }
+        var consent = null;
+        try {
+          consent = JSON.parse(localStorage.getItem(consentKey) || 'null');
+        } catch {}
+        if (!consent) banner.hidden = false;
+        var denyBtn = document.getElementById('consent-deny');
+        var acceptBtn = document.getElementById('consent-accept');
+        if (denyBtn) denyBtn.addEventListener('click', function () { saveConsent('denied'); });
+        if (acceptBtn) acceptBtn.addEventListener('click', function () { saveConsent('granted'); });
+      })();
+    </script>
     <script>
       const iconPaths: Record<string, string> = {
         activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>',
