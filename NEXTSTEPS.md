@@ -116,6 +116,27 @@ Para qualquer alteração futura neste repositório:
 4. Suíte de testes server-side (`node --test tests/data-deletion-and-ssr.test.js tests/embedded-signup-storage.test.js tests/meta-webhook.test.js`) deve passar 100% dos testes.
 5. Deploy publicado via `make deploy` na Cloudflare Pages.
 
+## 7. Atualização Operacional · 2026-12-22
+
+- [x] **Consentimento e privacidade (`e5f7d3d`, `728217c`, deploy `ad49982a`):**
+  - Banner e gate de medição `neo_consent_v1` ativos em `Base.astro`.
+  - Controles de status e revogação de consentimento publicados em `/privacy/`.
+  - `Purchase` e `CompletePayment` disparados por query string removidos de `dist/`.
+  - `eventID` compartilhado nos eventos Pixel (`checkout/[slug].astro`, `planos/[slug].astro`).
+- [x] **FlowPay em produção (service-node mode via Cloudflare Pages + D1):**
+  - Regra WAF `FLOWPAY-P0-LEGACY-LOCKDOWN` ajustada sem reativar Railway.
+  - `12/12` links PIX à vista retornando `HTTP 200` (incluindo WABA `8ab89a0712f3d6fb`).
+  - Cadastro, onboarding e admin bloqueados (`403`/`404`); `NEXUS_WEBHOOK_SECRET` alinhado.
+  - Parcelamento confirmado indisponível — `Site Start` e `Site Profissional` permanecem com contratação via WhatsApp (`5562982744565`).
+- [x] **Identidade de contato e número oficial:**
+  - E-mail unificado para `neo@neoprotocol.org`.
+  - `5562982744565` confirmado em 100% da landing, alinhado à WABA `1088669770361448` / Phone ID `1257496907454505` (`+55 62 8274-4565`, Coexistence ativo).
+- [ ] **Backlog de tracking não-bloqueante (registrado em `2026-12-22`):**
+  - Diferenciar clique de contato (`Contact`) de `Lead` efetivamente capturado.
+  - Provar deduplicação server-side Pixel + CAPI com o mesmo `event_id`.
+  - Validar `FLOWPAY:PAYMENT_RECEIVED → Meta Purchase` somente após transação PIX real.
+  - Mapear `Schedule` somente após agendamento confirmado.
+
 ```text
 ────────────────────────────────────────────────────────────
 NEO-FLW-LANDING · SISTEMA DE INFRAESTRUTURA & IA COMERCIAL

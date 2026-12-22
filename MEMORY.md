@@ -55,3 +55,25 @@ The landing must not:
   Do not add a frontend workaround to the landing.
 - Follow `../../neo-growth-system/CONTEXT.md` and
   `../../neo-growth-system/NEXTSTEPS.md` for the operational source of truth.
+
+## Operational Snapshot — 2026-12-22
+
+- **Consent & Privacy:** `neo_consent_v1` banner/gating and `/privacy/` revocation
+  controls deployed on Cloudflare Pages (`ad49982a`, commits `e5f7d3d`, `728217c`);
+  forgeable URL-param `Purchase`/`CompletePayment` removed; `eventID` added to
+  Pixel calls.
+- **FlowPay (service-node mode, Cloudflare Pages + D1):** `FLOWPAY-P0-LEGACY-LOCKDOWN`
+  updated without reactivating Railway; `12/12` PIX à vista links return `HTTP 200`;
+  public signup/onboarding/admin remain blocked (`403`/`404`); `NEXUS_WEBHOOK_SECRET`
+  aligned. Installments are unavailable — `Site Start` and `Site Profissional`
+  convert strictly via WhatsApp (`5562982744565`).
+- **Contact & Meta alignment:** unified contact email is `neo@neoprotocol.org`.
+  Landing phone `5562982744565` matches WABA `1088669770361448` / Phone ID
+  `1257496907454505` (`+55 62 8274-4565`, `is_on_biz_app=true`,
+  `code_verification_status=NOT_VERIFIED`, display name pending). Synthetic Meta
+  `messages v25.0` webhook verified end-to-end (`event_id=29d86b49`); real inbound
+  is pending Coexistence sync (`smb_message_echoes` / `smb_app_state_sync`).
+- **Non-blocking tracking backlog:** distinguish `Contact` click from captured
+  `Lead`; verify server-side Pixel+CAPI `event_id` deduplication; validate
+  `FLOWPAY:PAYMENT_RECEIVED → Meta Purchase` on a real payment; emit `Schedule`
+  only after confirmed booking.
