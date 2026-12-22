@@ -83,9 +83,58 @@ import HubHeader from '../components/HubHeader.astro';
           </p>
         </section>
 
+        <section>
+          <h2>
+            7. Gerenciamento e Revogação de Consentimento
+          </h2>
+          <p>
+            Analytics e pixels de marketing (GA4, Meta Pixel e TikTok Pixel) só são carregados após seu aceite explícito. Você pode revogar ou conceder novamente sua permissão a qualquer momento abaixo:
+          </p>
+          <p id="privacy-consent-status" aria-live="polite" style="margin-bottom:0.75rem;"></p>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <button id="privacy-consent-deny" type="button" class="back-link" style="cursor:pointer;">Revogar consentimento</button>
+            <button id="privacy-consent-accept" type="button" class="back-link" style="cursor:pointer;">Permitir medição</button>
+          </div>
+        </section>
+
       </div>
     </article>
 
     <BrandFooter />
   </div>
+
+  <script is:inline>
+    (function () {
+      var consentKey = 'neo_consent_v1';
+      var statusEl = document.getElementById('privacy-consent-status');
+      function renderStatus() {
+        var current = null;
+        try { current = JSON.parse(localStorage.getItem(consentKey) || 'null'); } catch {}
+        if (!statusEl) return;
+        if (current && current.status === 'granted') {
+          statusEl.textContent = 'Estado atual: medição autorizada.';
+        } else if (current && current.status === 'denied') {
+          statusEl.textContent = 'Estado atual: medição recusada / revogada.';
+        } else {
+          statusEl.textContent = 'Estado atual: aguardando escolha.';
+        }
+      }
+      function updateConsent(status) {
+        try {
+          localStorage.setItem(consentKey, JSON.stringify({
+            status: status,
+            source: 'privacy_page',
+            at: new Date().toISOString()
+          }));
+        } catch {}
+        renderStatus();
+        if (status === 'granted' && typeof window.__neoLoadMeasurement === 'function') {
+          window.__neoLoadMeasurement();
+        }
+      }
+      renderStatus();
+      document.getElementById('privacy-consent-deny')?.addEventListener('click', function () { updateConsent('denied'); });
+      document.getElementById('privacy-consent-accept')?.addEventListener('click', function () { updateConsent('granted'); });
+    })();
+  </script>
 </Base>
