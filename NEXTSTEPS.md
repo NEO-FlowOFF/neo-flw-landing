@@ -137,6 +137,13 @@ Para qualquer alteração futura neste repositório:
   - Validar `FLOWPAY:PAYMENT_RECEIVED → Meta Purchase` somente após transação PIX real.
   - Mapear `Schedule` somente após agendamento confirmado.
 
+## 8. Atualização Operacional · 2026-12-23
+
+- [x] **Filtro de catálogo em `/servicos/`:** `midia`/`trafego` movido antes de `meta` em `src/pages/servicos.astro` para que `gestao-trafego-meta-ads` apareça na aba **Mídia & Performance**.
+- [x] **Desindexação e reposicionamento de `/conectar-whatsapp/`:** adicionado `noindex, nofollow`, removido do `public/sitemap.xml` (preservando `/checkout/api-whatsapp/` indexada) e reposicionado o Access Gate como **acesso por convite para clientes ativos** (WhatsApp primário + FlowPay secundário para ativação avulsa).
+- [ ] **Avaliar superfície dedicada para Embedded Signup:** verificar se há outra landing/subdomínio no workspace `NEO-FlowOFF/` mais adequado para hospedar o fluxo `/conectar-whatsapp/` fora do catálogo principal.
+- [ ] **Preparação pré-App Review (`1322930417561011`):** adicionar `sessionInfoVersion: '3'` em `src/scripts/meta-signup.ts` e `POST /{waba_id}/subscribed_apps` automático em `neo-provider-messaging/src/meta-embedded-signup.ts`.
+
 ```text
 ────────────────────────────────────────────────────────────
 NEO-FLW-LANDING · SISTEMA DE INFRAESTRUTURA & IA COMERCIAL

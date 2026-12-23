@@ -24,10 +24,10 @@ const getCategoryFilter = (slug: string) => {
   const s = slug.toLowerCase();
   if (s.includes('site-') || s.includes('webapp')) return 'web';
   if (s.includes('diagnostico') || s.includes('auditoria') || s.includes('setup-inicial')) return 'diagnostico';
+  if (s.includes('aquisicao') || s.includes('trafego') || s.includes('google')) return 'midia';
   if (s.includes('whatsapp') || s.includes('meta')) return 'meta';
   if (s.includes('agent') || s.includes('sdr') || s.includes('ia') || s.includes('custom')) return 'ia';
   if (s.includes('crm') || s.includes('fluxo') || s.includes('automacao') || s.includes('dashboard')) return 'automacao';
-  if (s.includes('aquisicao') || s.includes('trafego') || s.includes('google')) return 'midia';
   return 'diagnostico';
 };
 

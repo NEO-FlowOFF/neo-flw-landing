@@ -2,7 +2,7 @@
 
 **name:** Neo Protocol
 **alternateName:** NEØ Protocol
-**legalName:** Neo:One Inova Simples (I.S.)
+**legalName:** Neo:One Inova Simples
 **taxID:** 68.729.237/0001-41
 **activity:** Desenvolvimento e licenciamento de programas de computador customizáveis
 **description:** Esta organização mantém a camada de protocolo exclusiva para identidades independentes, mas a identidade é apenas o ponto de entrada. Nossa estrutura serve como a espinha dorsal aprovada para o desenvolvimento do ecossistema, proporcionando um ambiente determinístico no qual os agentes não estão apenas conectados a nós, mas são nativamente orquestrados como extensões complementares da lógica da rede. Tratamos cada interação digital como uma transição de estado dentro de um modelo de confiança zero (zero-trust), incorporando a segurança desde a concepção (security-by-design) diretamente na camada de consenso, em vez de adicioná-la posteriormente.

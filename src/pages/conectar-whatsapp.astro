@@ -15,6 +15,7 @@ const graphApiVersion = metaConfig.graph_api_version;
   description="Conexão oficial da neøflow.agency via Meta Cloud API para WhatsApp Business, Embedded Signup e infraestrutura comercial com IA."
 >
   <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow" />
     <link
       rel="preload"
       as="image"
@@ -75,16 +76,41 @@ const graphApiVersion = metaConfig.graph_api_version;
         <div id="access-gate-block" class="access-gate-card">
           <div class="gate-status-pill">
             <span class="gate-status-dot"></span>
-            <span>ACESSO RESTRITO · ATIVAÇÃO NECESSÁRIA</span>
+            <span>ACESSO POR CONVITE · CLIENTES ATIVOS</span>
           </div>
 
           <p class="gate-lead">
             A conexão de canais oficiais do WhatsApp Business via{' '}
-            <strong>NEØFLW ENGINE:one</strong> é restrita a clientes com licença
-            ativa ou ativação autorizada no NEØ Growth System.
+            <strong>NEØFLW ENGINE:one</strong> é liberada por chave de convite
+            para clientes ativos. Se você já contratou um serviço, use o link
+            enviado pela nossa equipe; para ativação avulsa da API, utilize o
+            checkout opcional abaixo.
           </p>
 
           <div class="gate-action-primary">
+            <a
+              id="btn-gate-whatsapp"
+              href="https://wa.me/5562982744565?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20a%20chave%20de%20ativa%C3%A7%C3%A3o%20para%20conectar%20o%20WhatsApp%20Business.%20[utm:conectar-whatsapp-gate]"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="gate-whatsapp-btn"
+            >
+              <svg
+                class="gate-btn-icon"
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+              </svg>
+              <span>Solicitar Chave de Convite com Especialista</span>
+            </a>
             <a
               id="btn-gate-flowpay"
               href="https://app.flowpay.cash/checkout/8ab89a0712f3d6fb"
@@ -107,30 +133,7 @@ const graphApiVersion = metaConfig.graph_api_version;
                 <rect width="20" height="14" x="2" y="5" rx="2"></rect>
                 <path d="M2 10h20"></path>
               </svg>
-              <span>Adquirir Chave via PIX (FlowPay)</span>
-            </a>
-            <a
-              id="btn-gate-whatsapp"
-              href="https://wa.me/5562982744565?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20a%20chave%20de%20ativa%C3%A7%C3%A3o%20para%20conectar%20o%20WhatsApp%20Business.%20[utm:conectar-whatsapp-gate]"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="gate-whatsapp-btn"
-            >
-              <svg
-                class="gate-btn-icon"
-                viewBox="0 0 24 24"
-                width="20"
-                height="20"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
-              </svg>
-              <span>Solicitar Ativação com Especialista</span>
+              <span>Ativação Avulsa via PIX (FlowPay)</span>
             </a>
           </div>
 
