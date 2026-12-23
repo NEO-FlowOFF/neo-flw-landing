@@ -1465,18 +1465,40 @@ body::selection {
 }
 
 .footer-legal-entity {
-  max-width: 600px;
+  max-width: 640px;
   margin: 0.15rem 0 0;
+  padding-inline: 0.5rem;
   color: rgb(255 255 255 / 45%);
   font-family: var(--display);
   font-size: 0.75rem;
   font-style: normal;
   font-weight: 400;
   line-height: 1.6;
+  text-align: center;
+  overflow-wrap: break-word;
 }
 
 .footer-legal-nobreak {
   white-space: nowrap;
+}
+
+.footer-legal-wrap {
+  display: inline;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+@media (width <= 480px) {
+  .footer-legal-entity {
+    padding-inline: 0.25rem;
+    font-size: 0.7rem;
+    line-height: 1.55;
+  }
+
+  .footer-legal-wrap {
+    display: block;
+    margin-top: 0.15rem;
+  }
 }
 
 .brand-footer-links {
@@ -1497,7 +1519,7 @@ body::selection {
   z-index: 1;
   width: min(100% - 1.5rem, 960px);
   margin: 0 auto;
-  padding: max(1rem, env(safe-area-inset-top)) 0 4rem;
+  padding: max(1rem, var(--safe-top)) var(--safe-right) max(4rem, calc(var(--safe-bottom) + 2.5rem)) var(--safe-left);
 }
 
 .detail-header,

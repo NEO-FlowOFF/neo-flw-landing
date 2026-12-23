@@ -10,7 +10,7 @@ Last reviewed: 2026-12-19
 ## Current Decisions
 
 - Marca pública exibida: **`neøflow.agency`** (`neoflowoff.agency` mantido apenas para URLs, domínio, SEO e e-mail).
-- Entidade legal vigente: **`Neo:one Inova Simples (I.s.)`** — **CNPJ: `68.729.237/0001-41`** (substitui razão social e CNPJ legados).
+- Entidade legal vigente: **`Neo:One INOVA Simples (I.S.)`** — **CNPJ: `68.729.237/0001-41`** (`Desenvolvimento e licenciamento de programas de computador customizáveis`; substitui razão social e CNPJ legados).
 - Contato WhatsApp oficial: **`+55 62 98274-4565`** (`wa.me/5562982744565`); registro exibido na WABA Meta: **`+55 62 8274-4565`** (`neoone`).
 - Business Portfolio Meta ativo (novo CNPJ): **`Neo:one INOVA Simples I.S`** (`966747715317311`), com System User `neonode` (`61597599541076`, Full access) em `Neo:One Page - I.s.`, `ADS Agentic`, `NEØFLW ENGINE:one` (`1500002841696407`), Pixels/Datasets (`2051453138833455`), conta WhatsApp `Neo:one INOVA Simples I.S` e Messaging account `neoone` (Phone Number ID `1257496907454505`, `asset_id=1088669770361448`).
 - Business Portfolio Meta legado: **`Flowoff Agency`** (`227957544965390`), proprietário da página `Neoflw Agency` e do Instagram `@neoflw.agency` (`17841408872279531`), já conectado ao WhatsApp `neoone`.

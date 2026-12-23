@@ -1,31 +1,47 @@
 ---
-import uiTexts from '../data/ui_texts.json';
 import steelLogoImage from '../assets/images/steel_flw.webp';
+import uiTexts from '../data/ui_texts.json';
 ---
 
 <footer class="brand-footer">
-  <img src={steelLogoImage.src} width={steelLogoImage.width} height={steelLogoImage.height} alt="Logotipo neøflow.agency - infraestrutura comercial e IA" loading="lazy" decoding="async" />
-  <p>
-    {uiTexts.footer.tagline}
-  </p>
-  <div class="brand-footer-statement">
-    {uiTexts.footer.statement}
-  </div>
+  <img
+    src={steelLogoImage.src}
+    width={steelLogoImage.width}
+    height={steelLogoImage.height}
+    alt="Logotipo neøflow.agency - infraestrutura comercial e IA"
+    loading="lazy"
+    decoding="async"
+  />
+  <p>{uiTexts.footer.tagline}</p>
+  <div class="brand-footer-statement">{uiTexts.footer.statement}</div>
 
   <div class="brand-footer-links">
-    <a href="/sobre" class="footer-governance-link">Sobre a Agência</a>
+    <a href="/sobre" class="footer-governance-link">
+      Sobre a Agência
+    </a>
     <span aria-hidden="true">•</span>
-    <a href="/servicos" class="footer-governance-link">Catálogo de Serviços</a>
+    <a href="/servicos" class="footer-governance-link">
+      Catálogo de Serviços
+    </a>
     <span aria-hidden="true">•</span>
-    <a href="/privacy" class="footer-governance-link">Política de Privacidade</a>
+    <a href="/privacy" class="footer-governance-link">
+      Política de Privacidade
+    </a>
     <span aria-hidden="true">•</span>
-    <a href="/terms" class="footer-governance-link">Termos de Serviço</a>
+    <a href="/terms" class="footer-governance-link">
+      Termos de Serviço
+    </a>
     <span aria-hidden="true">•</span>
-    <a href="/excluir-dados" class="footer-governance-link">Exclusão de Dados</a>
+    <a href="/excluir-dados" class="footer-governance-link">
+      Exclusão de Dados
+    </a>
   </div>
   <p class="footer-legal-entity">
-    <span>Neo:one Inova Simples (I.s.)</span>
+    <span>Neo:One INOVA Simples (I.S.)</span>
     <span class="footer-legal-nobreak">• CNPJ: 68.729.237/0001-41</span>
+    <span class="footer-legal-wrap">
+      • Desenvolvimento e licenciamento de programas de computador customizáveis
+    </span>
     <span class="footer-legal-nobreak">• neo@neoprotocol.org</span>
   </p>
 </footer>
